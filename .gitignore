@@ -1,0 +1,19 @@
+# Variables de entorno y claves
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencias (por si se agregan herramientas más adelante)
+node_modules/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuración local de Claude Code
+.claude/settings.local.json
+
+# Registros
+*.log

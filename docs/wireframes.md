@@ -2,6 +2,8 @@
 
 Especificación de la etapa 4 (wireframes y prototipo en Figma).
 
+> **Documento de etapa.** La UI vigente está en Figma (frames "UI · …"), en `docs/sistema-tipografico.md` y en `app/`. Lo que difiere: la barra es flotante con Inicio, Colectivos, Buffet, Eventos y Stream; la pestaña en vivo no lleva punto rojo (la reemplazan el ícono animado y la etiqueta "En vivo"); la tipografía y los colores salen del sistema tipográfico y de `tokens.css`; el área táctil mínima es 44 × 44; el Inicio implementado no tiene tarjeta Live.
+
 ## Base
 
 - Frame 360 × 800. Grilla de 4 columnas, margen 16, medianil 16, múltiplos de 8. Área táctil mínima 48 × 48.

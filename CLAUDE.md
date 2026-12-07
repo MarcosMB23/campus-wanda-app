@@ -44,7 +44,7 @@ Doble Diamante (Descubrir, Definir, Desarrollar, Entregar) y los 5 planos de Jes
 | 5. UI con la marca del campus | Pendiente |
 | 6. Validación (test de usabilidad) | Pendiente |
 | 7. Arquitectura técnica | Pendiente |
-| 8. Desarrollo | Pendiente |
+| 8. Desarrollo | En curso: Inicio, Buffet y Stream en `/app`. |
 | 9. Testing | Pendiente |
 | 10. Despliegue y traspaso | Pendiente |
 
@@ -87,7 +87,13 @@ Una función sin fuente de datos ni responsable no puede ser Must.
 
 ## Navegación
 
-- Barra inferior: Inicio, Colectivos, Buffet, Novedades, Campus Live. Ícono + texto. Punto rojo en Campus Live cuando hay transmisión. Si se descarta Colectivos, quedan 4.
+- Barra inferior: Inicio, Colectivos, Buffet, Eventos y Stream (en la arquitectura de información figuraban como Novedades y Campus Live). Ícono + texto. Si se descarta Colectivos, quedan 4.
+- Pestaña Stream en vivo (sin punto rojo: lo reemplazan el ícono animado y la etiqueta "En vivo"):
+  - Activación: `app/data/stream.json` (`enVivo`); `?vivo=1` / `?vivo=0` lo fuerza. La barra recibe `data-en-vivo="true"` en todas las pantallas, esté o no activa la pestaña.
+  - Ícono: `<svg>` en línea con `stroke="currentColor"` y partes `centro`, `onda-1` (arcos interiores) y `onda-2` (arcos exteriores). Las demás pestañas siguen con máscara.
+  - Animación solo CSS, fluida: un único `@keyframes` de 1,4 s ease-in-out sobre `stroke` (se enciende al 10 %, se mantiene hasta el 35 %, se apaga al 60 %), con desfase de 250 ms entre centro, onda-1 y onda-2 y `fill-mode: backwards`. 3 ciclos (terminan a los 4,7 s); después todo el ícono queda fijo en `--estado-en-vivo`. Para ajustar la velocidad se toca solo el desfase; el ciclo va en proporción. Con `prefers-reduced-motion: reduce`, directamente fijo en rojo. `?animar=siempre` (solo pruebas) repite sin límite e ignora reduced-motion.
+  - Texto: la etiqueta pasa de "Stream" a "En vivo", con el color y el peso de la pestaña (nunca en rojo: no llega al contraste). `aria-label` del enlace: "Stream, en vivo ahora".
+  - Modo demo (`"modoDemo": true` en `stream.json`, para presentaciones): la barra recibe `data-demo="true"` y la animación es continua e ignora reduced-motion. En producción, `modoDemo: false`.
 - Tocar la sección en la que ya estás: no pasa nada.
 - Volver regresa a la pantalla de origen. Desde la pantalla principal de una sección, regresa al Inicio. Desde el Inicio, sale de la app.
 - Cambiar de sección con la barra no se acumula en el historial de Volver (el botón atrás del navegador debe respetar esto).
@@ -126,7 +132,7 @@ Una función sin fuente de datos ni responsable no puede ser Must.
 - **Diseño:** Figma.
 - **Backend:** obligatorio, con autenticación por los roles.
 - **API de YouTube:** la búsqueda tiene un cupo de 100 consultas por día; por eso la programación se carga a mano.
-- **Stack y estructura de carpetas:** sin definir. Se deciden en la etapa 7.
+- **Stack y estructura de carpetas:** frontend definido en "Código de la app". El stack del backend se decide en la etapa 7.
 - **Figma MCP:** para leer diseños de Figma y pasarlos a código.
 - **Playwright MCP:** para probar la app en navegador (celular, conexión lenta) en la etapa de testing.
 - **Skill Impeccable:** usarla solo como auditor y corrector (audit, critique, harden, clarify, adapt, optimize, polish). No usar bolder, overdrive, delight ni animate. Las decisiones visuales salen de Figma y de la marca del campus, no de la skill.
@@ -157,4 +163,19 @@ Una función sin fuente de datos ni responsable no puede ser Must.
 - Inventario de contenidos (vigente): https://docs.google.com/spreadsheets/d/1fChj3B5jwjhQJagW3sqGoWAqUAAX3ArWnE9qBIoiN6Y/edit?gid=588683704#gid=588683704
 - FigJam de la etapa 3 (mapas, flujos y navegación): https://www.figma.com/board/vsJ75rbz2edxVHa8HHgNhi
 - Especificación de wireframes: `docs/wireframes.md`.
+- Sistema tipográfico (roles, variables, pendientes en Figma): `docs/sistema-tipografico.md`.
+- Cómo abrir la app en local, parámetros de prueba (`?hora=`, `?fecha=`, `?vivo=`…) y modo demo: `README.md`.
 - El archivo de Figma tiene las páginas Componentes, Referencias UI (inspiración para la etapa 5) y Decisiones (decisiones con motivo y qué validar en el test).
+
+## Código de la app
+
+- **Stack:** HTML semántico + CSS + JavaScript sin librerías ni frameworks. Código en `/app`.
+- **Layout:** mobile-first a 360 px. Columna centrada de 480 px como máximo, con cortes en 600 y 1024 px.
+- **Colores:** solo con las variables de `app/css/tokens.css`, nunca hexadecimales escritos a mano.
+- **WCAG 2.2:** contraste de 4,5:1 en texto y 3:1 en íconos, foco visible y áreas táctiles de 44 px como mínimo.
+- **Íconos:** de línea de 1,5 px con extremos redondeados.
+- **Fuentes:** Rustica desde el proyecto de Adobe Fonts (`use.typekit.net/mun5wrn.css`; para la entrega hace falta licencia web propia) e Inter desde Google Fonts (400 y 500).
+- **Tipografía:** usar solo los roles y variables de `docs/sistema-tipografico.md`. Si un texto de Figma no coincide con un rol, aplicar el rol que corresponde según la sección 2 y avisar.
+- **Rojo:** `--estado-en-vivo` y `--buffet-rojo` solo en íconos, puntos y fondos sin texto. Fondo rojo con texto blanco o texto rojo: `--estado-en-vivo-texto` o `--buffet-rojo-accesible` (apuntan a `--rojo-accesible`, 4,67:1).
+- **Módulos compartidos:** `reloj.js` (fecha y hora del campus, parámetros de prueba, carga de JSON), `horario.js` (horarios del campus y del buffet), `dialogo.js` (ventanas `<dialog>`), `en-vivo.js` (estado en vivo de la barra). No repetir lógica entre pantallas.
+- **Datos de prueba:** en JSON dentro de `/app/data`.
