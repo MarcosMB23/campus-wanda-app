@@ -1,0 +1,365 @@
+/* Pantalla del Buffet. Frames de Figma: "UI · 03 Buffet" y variantes. */
+
+.pagina-buffet {
+  background: var(--seccion-buffet-acento);
+}
+
+.pagina-buffet::after {
+  height: 200px;
+  background: linear-gradient(180deg, transparent, var(--seccion-buffet-acento-suave));
+}
+
+.pagina-buffet main {
+  padding-bottom: 200px; /* barra de pedido + barra de navegación */
+}
+
+/* Con Tab, lo enfocado no queda debajo de las barras fijas. */
+html:has(.pagina-buffet) {
+  scroll-padding-bottom: 180px;
+}
+
+/* ---------- Encabezado ---------- */
+
+.encabezado-buffet {
+  position: relative;
+  max-width: none;
+  padding-inline: 0;
+}
+
+.encabezado-buffet__imagen {
+  display: flex;
+  justify-content: center;
+  height: 79px;
+  overflow: hidden; /* el trazo sigue de largo a los costados */
+}
+
+.encabezado-buffet__imagen img {
+  flex-shrink: 0;
+  max-width: none;
+}
+
+/* ---------- Tarjetas de resumen ---------- */
+
+.resumen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.resumen__tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 160px;
+  padding: 13px; /* 14 px del frame − 1 px de borde */
+  border-radius: 22px;
+}
+
+.resumen__rotulo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: var(--texto-secundario);
+}
+
+.resumen__icono {
+  --color-icono: var(--icono-principal);
+  width: 18px;
+  height: 18px;
+}
+
+.resumen__icono--menu    { --icono: url("../assets/icons/menu-dia.svg"); }
+.resumen__icono--horario { --icono: url("../assets/icons/reloj.svg"); }
+
+.resumen__valor {
+  color: var(--seccion-buffet-principal);
+}
+
+.resumen__precio,
+.resumen__detalle {
+  color: var(--texto-secundario);
+}
+
+/* Horas del día del buffet: las que ya pasaron, en amarillo. Decorativo. */
+
+.resumen__horas {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  padding-top: 6px;
+}
+
+.resumen__horas span {
+  flex: 1;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--borde-suave);
+}
+
+.resumen__horas .pasada {
+  background: var(--seccion-buffet-acento);
+}
+
+/* ---------- Filtros ---------- */
+
+.filtros {
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px 0 12px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--superficie-tarjeta);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--sombra) 10%, transparent);
+  color: var(--texto-principal);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--buffet-rojo-accesible);
+  color: var(--texto-sobre-oscuro);
+}
+
+@media (forced-colors: active) {
+  .chip[aria-pressed="true"] {
+    outline: 2px solid Highlight; /* el sistema quita el fondo rojo */
+  }
+}
+
+.chip__icono {
+  width: 16px;
+  height: 16px;
+}
+
+.chip--todo    { --icono: url("../assets/icons/todo.svg"); }
+.chip--bebidas { --icono: url("../assets/icons/bebidas.svg"); }
+.chip--comidas { --icono: url("../assets/icons/comidas.svg"); }
+.chip--menu    { --icono: url("../assets/icons/chip-menu.svg"); }
+
+/* ---------- Carta ---------- */
+
+.carta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 17px 13px 9px; /* 18 / 14 / 10 px del frame − 1 px de borde */
+  border-radius: 26px;
+}
+
+.carta__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.carta__titulo {
+  color: var(--seccion-buffet-principal);
+}
+
+.carta__fecha {
+  color: var(--texto-secundario);
+}
+
+.buscador {
+  position: relative;
+}
+
+.buscador__icono {
+  --icono: url("../assets/icons/lupa.svg");
+  --color-icono: var(--icono-secundario);
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.buscador__campo {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  padding: 0 14px 0 40px;
+  border: 1px solid var(--borde-suave);
+  border-radius: 14px;
+  background: var(--superficie-tarjeta);
+  color: var(--texto-principal);
+}
+
+.buscador__campo::placeholder {
+  color: var(--texto-secundario);
+  opacity: 1;
+}
+
+.carta__categorias,
+.categoria,
+.categoria__productos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.categoria__titulo {
+  color: var(--texto-secundario);
+}
+
+.carta__vacio {
+  padding: 0 0 6px; /* ya está dentro de la tarjeta de la carta */
+}
+
+.carta__vacio .vacio__ilustracion {
+  background: var(--seccion-buffet-acento-suave);
+}
+
+/* ---------- Producto ---------- */
+
+.producto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 6px;
+}
+
+.producto__icono {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--seccion-buffet-acento-suave);
+}
+
+.producto__glifo {
+  --color-icono: var(--icono-principal);
+  width: 20px;
+  height: 20px;
+}
+
+[data-categoria="menu-del-dia"] .producto__glifo { --icono: url("../assets/icons/menu-dia.svg"); }
+[data-categoria="bebidas"] .producto__glifo      { --icono: url("../assets/icons/vaso.svg"); }
+[data-categoria="comidas"] .producto__glifo      { --icono: url("../assets/icons/plato.svg"); }
+
+.producto__texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.producto__descripcion {
+  color: var(--texto-secundario);
+}
+
+.producto__compra {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.producto__precio {
+  color: var(--seccion-buffet-principal);
+}
+
+.producto--sin-stock,
+.producto--sin-stock .producto__precio {
+  color: var(--texto-secundario);
+}
+
+.producto--sin-stock .producto__icono {
+  background: var(--desactivado-fondo);
+}
+
+.producto--sin-stock .producto__glifo {
+  --color-icono: var(--desactivado-icono);
+}
+
+/* ---------- Agregar y control de cantidad ---------- */
+
+.control button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.control__agregar {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--seccion-buffet-acento);
+  color: var(--texto-principal);
+}
+
+/* Con texto: "Agregar" del menú del día. */
+.control .control__agregar--texto {
+  gap: 4px;
+  width: auto;
+  padding: 0 12px 0 10px;
+}
+
+.control__agregar:disabled {
+  background: var(--desactivado-fondo);
+  color: var(--texto-desactivado);
+  cursor: default;
+}
+
+.control__cantidad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding-inline: 4px;
+  border-radius: 16px;
+  background: var(--seccion-buffet-principal);
+  color: var(--texto-sobre-oscuro);
+}
+
+.control__boton {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+}
+
+.control__boton:disabled,
+.control__boton[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.control__numero {
+  min-width: 1ch;
+  text-align: center;
+}
+
+.control__mas,
+.control__menos {
+  width: 18px;
+  height: 18px;
+}
+
+.control__mas   { --icono: url("../assets/icons/mas.svg"); }
+.control__menos { --icono: url("../assets/icons/menos.svg"); }
+
+.control__agregar--texto .control__mas,
+.control__boton .icono-mascara {
+  width: 16px;
+  height: 16px;
+}

@@ -1,0 +1,670 @@
+/* Pantalla Stream. Frames de Figma: "UI · 05 Campus Live" y variantes.
+   Sobre el fondo rosa, todo texto va en --texto-principal: --texto-secundario y el azul de
+   enlace no llegan a 4,5:1. Dentro de las tarjetas blancas se usa --texto-secundario. */
+
+.pagina-stream {
+  background: var(--seccion-stream-acento);
+}
+
+.pagina-stream::after {
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--seccion-stream-fondo-inferior) 92%, transparent) 45%, var(--seccion-stream-fondo-inferior));
+}
+
+.pagina-stream main {
+  padding-bottom: 130px;
+}
+
+html:has(.pagina-stream) {
+  scroll-padding-bottom: 110px; /* con Tab, lo enfocado no queda debajo de la barra */
+}
+
+/* ---------- Encabezado ---------- */
+
+.encabezado-stream {
+  position: relative;
+  max-width: none;
+  padding: 14px 0 0;
+}
+
+.encabezado-stream__imagen {
+  display: flex;
+  justify-content: center;
+  height: 66px;
+  overflow: hidden;
+}
+
+.encabezado-stream__imagen img {
+  flex-shrink: 0;
+  max-width: none;
+  height: 65px;
+}
+
+/* ---------- Pestañas internas ---------- */
+
+.pestanas {
+  gap: 8px;
+}
+
+.pestana {
+  position: relative;
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--superficie-tarjeta);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--sombra) 10%, transparent);
+  color: var(--texto-principal);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pestana[aria-selected="true"] {
+  background: var(--seccion-stream-oscuro);
+  color: var(--texto-sobre-oscuro);
+}
+
+@media (forced-colors: active) {
+  .pestana[aria-selected="true"] {
+    outline: 2px solid Highlight; /* el sistema quita el fondo oscuro */
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bloque__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+}
+
+.bloque > h2 {
+  padding-top: 8px;
+}
+
+.bloque__ver-todo {
+  flex-shrink: 0;
+  padding-block: 13px; /* área táctil de 44 px, compensada con el margen */
+  margin-block: -13px;
+  border-radius: 8px;
+  color: var(--texto-principal);
+  text-decoration: none;
+}
+
+.ayuda {
+  color: var(--texto-principal);
+}
+
+/* ---------- Etiquetas y botones comunes ---------- */
+
+.en-vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 14px;
+  background: var(--estado-en-vivo-texto);
+  color: var(--texto-sobre-oscuro);
+}
+
+.en-vivo__punto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--texto-sobre-oscuro);
+}
+
+.en-vivo--chica {
+  align-self: flex-start;
+  gap: 5px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 10px;
+}
+
+.en-vivo--chica .en-vivo__punto {
+  width: 6px;
+  height: 6px;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.etiquetas li {
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--texto-sobre-oscuro) 30%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--texto-sobre-oscuro) 16%, transparent);
+}
+
+.boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 24px;
+  text-decoration: none;
+}
+
+.boton--oscuro {
+  background: var(--seccion-stream-oscuro);
+  color: var(--texto-sobre-oscuro);
+}
+
+.boton--claro {
+  background: var(--superficie-tarjeta);
+  color: var(--seccion-stream-oscuro);
+}
+
+.boton__youtube {
+  --icono: url("../assets/icons/youtube.svg");
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Ahora: en vivo ---------- */
+
+.vivo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 420px;
+  padding: 16px 16px 20px 20px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--seccion-stream-oscuro);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--sombra) 25%, transparent);
+  color: var(--texto-sobre-oscuro);
+}
+
+/* La foto va al fondo de la tarjeta (isolation en .vivo), debajo del degradé. */
+.vivo {
+  isolation: isolate;
+}
+
+.vivo__foto {
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Degradé para que el texto se lea sobre la foto. */
+.vivo::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 240px;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--seccion-stream-oscuro) 85%, transparent) 50%, color-mix(in srgb, var(--seccion-stream-oscuro) 97%, transparent));
+}
+
+/* Por encima de la foto y del degradé (el botón ya está posicionado). */
+.vivo__estado,
+.vivo__info {
+  position: relative;
+}
+
+.vivo__estado {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: -4px;
+}
+
+.vivo__desde {
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: var(--seccion-stream-oscuro);
+}
+
+.vivo__desde--claro {
+  border: 1px solid color-mix(in srgb, var(--texto-sobre-oscuro) 30%, transparent);
+  background: color-mix(in srgb, var(--texto-sobre-oscuro) 16%, transparent);
+}
+
+.vivo__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 220px;
+}
+
+.vivo__ver {
+  position: absolute;
+  right: 21px;
+  bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--texto-sobre-oscuro);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.vivo__circulo {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--estado-en-vivo);
+  box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--estado-en-vivo) 35%, transparent);
+}
+
+.vivo__play {
+  --icono: url("../assets/icons/play.svg");
+  width: 28px;
+  height: 28px;
+}
+
+/* ---------- Ahora: sin transmisión ---------- */
+
+.sin-vivo {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 0 11px 17px;
+  border-radius: 28px;
+}
+
+.sin-vivo__ilustracion {
+  align-self: center;
+  margin: 51px 0 41px;
+  opacity: 0.38;
+}
+
+.sin-vivo__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-inline: 6px;
+}
+
+.sin-vivo__texto p {
+  color: var(--texto-secundario);
+}
+
+/* ---------- Programación ---------- */
+
+.fecha {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--seccion-stream-acento-suave);
+  color: var(--texto-principal);
+}
+
+.fecha--grande {
+  width: 56px;
+  height: 64px;
+  border-radius: 16px;
+}
+
+.fecha__mes {
+  color: var(--seccion-stream-principal);
+  text-transform: uppercase;
+}
+
+.fecha--hoy .fecha__mes {
+  color: inherit;
+}
+
+.fecha--en-vivo {
+  background: var(--estado-en-vivo-texto);
+  color: var(--texto-sobre-oscuro);
+}
+
+.lista {
+  padding: 3px 13px; /* 4 / 14 px del frame − 1 px de borde */
+  border-radius: 22px;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+}
+
+.fila + .fila {
+  border-top: 1px solid var(--borde-suave);
+}
+
+.fila__texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.fila__texto p,
+.transmision__descripcion,
+.datos {
+  color: var(--texto-secundario);
+}
+
+.agendar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px -12px -12px 0; /* el ícono mide 20 px; el área táctil, 44 */
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--icono-secundario);
+  cursor: pointer;
+}
+
+.agendar__icono {
+  --icono: url("../assets/icons/agendar.svg");
+  width: 20px;
+  height: 20px;
+}
+
+.transmisiones {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.transmision {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px;
+  border-radius: 22px;
+}
+
+.transmision__texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.transmision .agendar {
+  margin: -11px -11px 0 -8px;
+}
+
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+
+.dato {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dato__icono {
+  width: 14px;
+  height: 14px;
+}
+
+.dato__icono--hora  { --icono: url("../assets/icons/reloj-chico.svg"); }
+.dato__icono--lugar { --icono: url("../assets/icons/ubicacion.svg"); }
+
+/* ---------- Destacados ---------- */
+
+.carrusel-destacados {
+  gap: 12px;
+}
+
+.carrusel-destacados > li {
+  flex: 0 0 150px;
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.grilla__columna {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.destacado__boton {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--texto-principal);
+  text-align: left;
+  cursor: pointer;
+}
+
+.destacado__miniatura {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--alto, 158px);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--seccion-stream-acento-medio);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--sombra) 18%, transparent);
+}
+
+.carrusel-destacados .destacado__miniatura {
+  border-radius: 20px;
+}
+
+.destacado--clip .destacado__miniatura,
+.reproductor--vertical {
+  background-image: linear-gradient(120deg, var(--stream-morado), var(--stream-morado-oscuro) 40%, color-mix(in srgb, var(--stream-morado-oscuro) 75%, var(--base-negro)) 72%);
+}
+
+.destacado__fecha {
+  color: var(--texto-principal); /* sobre el fondo rosa */
+}
+
+.tipo {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 12px;
+  background: var(--superficie-tarjeta);
+  color: var(--texto-principal);
+}
+
+.tipo__icono {
+  width: 14px;
+  height: 14px;
+}
+
+.destacado--clip .tipo__icono,
+.tipo__icono--clip     { --icono: url("../assets/icons/clip.svg"); }
+.destacado--imagen .tipo__icono,
+.tipo__icono--imagen   { --icono: url("../assets/icons/imagen.svg"); }
+
+.destacado__play {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--superficie-tarjeta);
+  color: var(--texto-principal);
+}
+
+.destacado--imagen .destacado__play {
+  display: none;
+}
+
+.destacado__play-icono {
+  --icono: url("../assets/icons/play.svg");
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Ventana (transmisión, imagen y clip) ---------- */
+
+.visor {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 84px 16px 24px;
+  border: 0;
+  background: transparent;
+  color: var(--texto-sobre-oscuro);
+  overflow-y: auto;
+}
+
+.visor::backdrop {
+  background: color-mix(in srgb, var(--seccion-stream-oscuro) 92%, transparent);
+}
+
+.visor__cerrar {
+  position: fixed;
+  top: 24px;
+  right: max(16px, 50% - 224px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--texto-sobre-oscuro) 16%, transparent);
+  color: var(--texto-sobre-oscuro);
+  cursor: pointer;
+}
+
+.visor__cruz {
+  --icono: url("../assets/icons/cerrar.svg");
+  width: 20px;
+  height: 20px;
+}
+
+.visor__cuerpo {
+  display: flex;
+  align-items: center;
+  max-width: 448px;
+  min-height: 100%;
+  margin-inline: auto;
+}
+
+.visor__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.visor__encabezado,
+.visor__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.vivo__estado--visor {
+  margin-left: 0;
+}
+
+.tipo--claro {
+  position: static;
+  background: color-mix(in srgb, var(--texto-sobre-oscuro) 16%, transparent);
+  color: var(--texto-sobre-oscuro);
+}
+
+.visor__imagen {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  object-fit: cover;
+  background: var(--seccion-stream-acento-medio);
+}
+
+.visor__origen {
+  opacity: 0.8;
+}
+
+.reproductor {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: var(--base-negro); /* sin pisar el degradé del clip sin video */
+}
+
+.reproductor--horizontal {
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+}
+
+.reproductor--vertical {
+  align-self: center;
+  width: min(216px, 100%);
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+}
+
+.reproductor__aviso {
+  padding: 16px;
+  color: var(--texto-sobre-oscuro);
+  text-align: center;
+}
+
+/* Con aviso (sin video), el clip también va en negro. */
+.reproductor--vertical:has(.reproductor__aviso) {
+  background-image: none;
+}
+
+.reproductor iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

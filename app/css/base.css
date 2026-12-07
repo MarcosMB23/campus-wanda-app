@@ -1,0 +1,251 @@
+/* Reset */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  line-height: var(--interlineado-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* :where() deja la especificidad en 0 para que los componentes puedan poner su padding. */
+:where(ul[class], ol[class]) {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* Sin el resaltado gris del navegador al tocar. El foco de teclado (:focus-visible) no cambia. */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* "hidden" gana aunque el componente defina display. */
+[hidden] {
+  display: none !important;
+}
+
+/* Tipografía: roles de docs/sistema-tipografico.md (variables en tokens.css). */
+
+body {
+  /* Texto sin rol: Inter Regular. Los roles se aplican con las clases de tipografia.css. */
+  font-family: var(--fuente-texto);
+  font-weight: var(--peso-regular);
+  color: var(--texto-principal);
+}
+
+/* Fondo del frame "UI · 01 Inicio": degradé vertical blanco → celeste 500. */
+
+body {
+  background: linear-gradient(180deg, var(--base-blanco), var(--celeste-500));
+}
+
+/* Columna centrada */
+
+header,
+main {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+header {
+  padding-top: 24px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+/* Pie de página (último hijo de main). El padding inferior (el del frame) deja libre
+   el espacio de la barra flotante al llegar al final de la página. */
+
+.pie {
+  padding-top: 8px; /* + 16 px del gap de main */
+  padding-bottom: 120px;
+  text-align: center;
+  color: var(--texto-principal);
+}
+
+/* Superficie de tarjeta: compartida por estado, accesos y novedades. El radio va en cada componente. */
+
+.tarjeta {
+  border: 1px solid var(--borde-vidrio);
+  background: var(--superficie-tarjeta);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--sombra) 10%, transparent);
+}
+
+/* Respuesta al toque de las tarjetas que son enlace (accesos rápidos, Eventos y Noticias). */
+@media (prefers-reduced-motion: no-preference) {
+  a.tarjeta {
+    transition: transform 120ms ease-out;
+  }
+
+  a.tarjeta:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Íconos: el SVG exportado se usa como máscara para que tome un color de tokens.css.
+   Cada uso define --icono (la URL) y, si no es el color del texto, --color-icono. */
+
+.icono-mascara {
+  flex-shrink: 0;
+  background-color: var(--color-icono, currentColor);
+  -webkit-mask: var(--icono) center / contain no-repeat;
+  mask: var(--icono) center / contain no-repeat;
+}
+
+.flecha {
+  --icono: url("../assets/icons/flecha.svg");
+  --color-icono: var(--icono-secundario);
+  width: 18px;
+  height: 18px;
+}
+
+/* Alto contraste forzado: el sistema pisaría el fondo y el ícono desaparecería. */
+@media (forced-colors: active) {
+  .icono-mascara {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}
+
+/* Fila con desplazamiento horizontal: llega hasta el borde de la columna. */
+
+.desplazable {
+  display: flex;
+  margin: -4px -16px -16px;
+  padding: 4px 16px 16px; /* espacio para la sombra y el foco, compensado con el margen */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 16px;
+}
+
+/* Barra de desplazamiento con mouse: 4 px, fondo transparente, guía en --borde-suave.
+   Chromium y Safari usan ::-webkit-scrollbar; Firefox solo admite "thin" y colores. */
+
+.desplazable::-webkit-scrollbar {
+  height: 4px;
+}
+
+.desplazable::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.desplazable::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background: var(--borde-suave);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .desplazable {
+    scrollbar-width: thin;
+    scrollbar-color: var(--borde-suave) transparent;
+  }
+}
+
+/* Pantallas táctiles: sin barra; el desplazamiento con el dedo y con Tab sigue funcionando. */
+@media (hover: none) and (pointer: coarse) {
+  .desplazable {
+    scrollbar-width: none;
+  }
+
+  .desplazable::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Estado vacío */
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 9px 9px 15px; /* 10 / 10 / 16 px del frame − 1 px de borde */
+  border-radius: 24px;
+}
+
+.vacio__ilustracion {
+  height: 110px;
+  border-radius: 18px;
+  background: var(--acento-suave);
+}
+
+.vacio__texto {
+  color: var(--texto-secundario);
+}
+
+/* Área táctil de 44 px sin agrandar el dibujo (el elemento necesita position: relative). */
+.area-tactil::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+/* Con una ventana (<dialog>) abierta, la página de atrás no se desplaza. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Oculto a la vista, legible para lectores de pantalla. */
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Foco visible */
+
+:focus-visible {
+  outline: 2px solid var(--texto-enlace);
+  outline-offset: 2px;
+}

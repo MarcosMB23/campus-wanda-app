@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Estudiantil Wanda</title>
+  <link rel="stylesheet" href="https://use.typekit.net/mun5wrn.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tipografia.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/estado.css">
+  <link rel="stylesheet" href="css/accesos.css">
+  <link rel="stylesheet" href="css/novedades.css">
+  <script type="module" src="js/estado.js"></script>
+  <script type="module" src="js/accesos.js"></script>
+  <script type="module" src="js/novedades.js"></script>
+  <script type="module" src="js/en-vivo.js"></script>
+</head>
+<body>
+  <header>
+    <img
+      src="assets/logo@2x.png"
+      srcset="assets/logo@2x.png 2x, assets/logo@3x.png 3x"
+      width="100"
+      height="28"
+      alt="Campus Estudiantil">
+    <h1 class="visualmente-oculto">Inicio</h1>
+  </header>
+
+  <main>
+    <div class="estado tarjeta" data-estado="cerrado" hidden>
+      <span class="estado__punto" aria-hidden="true"></span>
+      <p class="estado__palabra t-titulo-tarjeta"><span class="visualmente-oculto">Campus </span><span data-campo="palabra"></span></p>
+      <div class="estado__linea">
+        <div class="estado__barra" aria-hidden="true">
+          <div class="estado__avance"></div>
+        </div>
+        <div class="estado__horas t-meta">
+          <p class="estado__fila estado__fila--larga">
+            <span class="estado__hora-inicio"></span>
+            <span class="estado__hora-fin t-meta-medio"></span>
+          </p>
+          <p class="estado__fila estado__fila--corta">
+            <span class="estado__hora-inicio"></span>
+            <span class="estado__hora-fin t-meta-medio"></span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accesos">
+      <a class="acceso acceso--colectivo tarjeta" href="colectivos.html" data-acceso="colectivo">
+        <span class="acceso__fila">
+          <span class="acceso__icono" aria-hidden="true"><span class="acceso__glifo icono-mascara"></span></span>
+          <span class="flecha icono-mascara" aria-hidden="true"></span>
+        </span>
+        <span class="acceso__titulo t-detalle">Próximo colectivo</span>
+        <span class="acceso__valor t-display" data-campo="valor"></span>
+        <span class="acceso__detalle t-detalle-medio" data-campo="detalle"></span>
+      </a>
+      <a class="acceso acceso--buffet tarjeta" href="buffet.html" data-acceso="buffet">
+        <span class="acceso__fila">
+          <span class="acceso__icono" aria-hidden="true"><span class="acceso__glifo icono-mascara"></span></span>
+          <span class="flecha icono-mascara" aria-hidden="true"></span>
+        </span>
+        <span class="acceso__titulo t-detalle">Buffet</span>
+        <span class="acceso__valor t-display" data-campo="valor"></span>
+        <span class="acceso__detalle t-detalle-medio" data-campo="detalle"></span>
+      </a>
+    </div>
+
+    <section class="seccion" data-seccion="eventos" aria-labelledby="titulo-eventos">
+      <div class="seccion__encabezado">
+        <h2 class="seccion__titulo t-titulo-seccion" id="titulo-eventos">Eventos</h2>
+        <a class="seccion__ver-todos t-enlace" href="eventos.html#eventos">Ver todos<span class="visualmente-oculto"> los eventos</span></a>
+      </div>
+      <ul class="carrusel desplazable"></ul>
+      <div class="vacio tarjeta" hidden>
+        <div class="vacio__ilustracion" aria-hidden="true"></div>
+        <p class="vacio__texto t-parrafo">No hay eventos próximos. Cuando haya actividades en el campus, las vas a ver acá.</p>
+      </div>
+    </section>
+
+    <section class="seccion" data-seccion="noticias" aria-labelledby="titulo-noticias">
+      <div class="seccion__encabezado">
+        <h2 class="seccion__titulo t-titulo-seccion" id="titulo-noticias">Noticias</h2>
+        <a class="seccion__ver-todos t-enlace" href="eventos.html#noticias">Ver todas<span class="visualmente-oculto"> las noticias</span></a>
+      </div>
+      <ul class="carrusel desplazable"></ul>
+      <div class="vacio tarjeta" hidden>
+        <div class="vacio__ilustracion" aria-hidden="true"></div>
+        <p class="vacio__texto t-parrafo">Por ahora no hay noticias del campus. Cuando haya, las vas a ver acá.</p>
+      </div>
+    </section>
+
+    <template id="plantilla-novedad">
+      <li>
+        <a class="novedad tarjeta" href="">
+          <span class="novedad__imagen">
+            <img src="" alt="" width="218" height="100" loading="lazy" decoding="async">
+            <span class="novedad__velo"></span>
+            <span class="novedad__etiqueta t-etiqueta" data-campo="etiqueta"></span>
+          </span>
+          <span class="novedad__texto">
+            <span class="novedad__titulo t-titulo-tarjeta" data-campo="titulo"></span>
+            <span class="novedad__fila">
+              <span class="novedad__dato t-meta" data-campo="dato"></span>
+              <span class="flecha icono-mascara" aria-hidden="true"></span>
+            </span>
+          </span>
+        </a>
+      </li>
+    </template>
+
+    <footer class="pie t-legal">
+      <p>&copy; <span data-anio></span> EstudioGráfico</p>
+      <p>Todos los derechos reservados.</p>
+    </footer>
+  </main>
+
+  <nav class="nav" aria-label="Principal">
+    <ul class="nav__lista">
+      <li>
+        <a class="nav__pestana nav__pestana--inicio t-micro-negrita" href="index.html" aria-current="page">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Inicio
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--colectivos t-micro" href="colectivos.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Colectivos
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--buffet t-micro" href="buffet.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Buffet
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--eventos t-micro" href="eventos.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Eventos
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--stream t-micro" href="stream.html">
+          <!-- Ícono en línea (no máscara) para animar sus partes en vivo. Figma: pestaña Stream. -->
+          <svg class="nav__icono nav__icono--stream" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true" focusable="false">
+            <path class="centro" d="M14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12Z"/>
+            <path class="onda-1" d="M7.5 8C6.5 9 6 10.5 6 12C6 13.5 6.5 15 7.5 16"/>
+            <path class="onda-1" d="M16.5 16C17.5 15 18 13.5 18 12C18 10.5 17.5 9 16.5 8"/>
+            <path class="onda-2" d="M4.5 6C3 7.5 2 9.5 2 12C2 14.5 3 16.5 4.5 18"/>
+            <path class="onda-2" d="M19.5 18C21 16.5 22 14.5 22 12C22 9.5 21 7.5 19.5 6"/>
+          </svg>
+          <span class="nav__texto">Stream</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <script>
+    document.querySelector('[data-anio]').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

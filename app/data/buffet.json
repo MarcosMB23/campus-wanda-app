@@ -1,0 +1,22 @@
+{
+  "whatsapp": "NUMERO-DE-PRUEBA",
+  "preciosActualizados": "2026-10-10",
+  "horarioSemanal": {
+    "lunes": { "abre": "08:00", "cierra": "18:00" },
+    "martes": { "abre": "08:00", "cierra": "18:00" },
+    "miercoles": { "abre": "08:00", "cierra": "18:00" },
+    "jueves": { "abre": "08:00", "cierra": "18:00" },
+    "viernes": { "abre": "08:00", "cierra": "18:00" },
+    "sabado": { "abre": "08:00", "cierra": "18:00" },
+    "domingo": null
+  },
+  "productos": [
+    { "id": "milanesa-pure", "categoria": "menu-del-dia", "nombre": "Milanesa con puré", "descripcion": "", "precio": 4500, "disponible": true },
+    { "id": "agua-mineral", "categoria": "bebidas", "nombre": "Agua mineral 500 ml", "descripcion": "Con o sin gas", "precio": 1200, "disponible": true },
+    { "id": "gaseosa", "categoria": "bebidas", "nombre": "Gaseosa 500 ml", "descripcion": "Línea Coca-Cola", "precio": 1800, "disponible": true },
+    { "id": "jugo-exprimido", "categoria": "bebidas", "nombre": "Jugo exprimido", "descripcion": "", "precio": 2000, "disponible": false },
+    { "id": "sandwich-miga", "categoria": "comidas", "nombre": "Sándwich de miga", "descripcion": "Jamón y queso, x3", "precio": 2500, "disponible": true },
+    { "id": "empanada-carne", "categoria": "comidas", "nombre": "Empanada de carne", "descripcion": "Al horno", "precio": 1300, "disponible": true },
+    { "id": "tostado", "categoria": "comidas", "nombre": "Tostado", "descripcion": "Jamón y queso", "precio": 3200, "disponible": true }
+  ]
+}

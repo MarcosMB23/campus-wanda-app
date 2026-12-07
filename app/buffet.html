@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buffet · Campus Estudiantil Wanda</title>
+  <link rel="stylesheet" href="https://use.typekit.net/mun5wrn.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tipografia.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/buffet.css">
+  <link rel="stylesheet" href="css/pedido.css">
+  <script type="module" src="js/buffet.js"></script>
+  <script type="module" src="js/en-vivo.js"></script>
+</head>
+<body class="pagina-buffet">
+  <header class="encabezado-buffet">
+    <!-- Contenedor con alto fijo: la imagen se va a reemplazar por un SVG animado. -->
+    <div class="encabezado-buffet__imagen">
+      <img src="assets/buffet@2x.png" srcset="assets/buffet@2x.png 2x, assets/buffet@3x.png 3x" width="534" height="79" alt="">
+    </div>
+    <h1 class="visualmente-oculto">Buffet</h1>
+  </header>
+
+  <main>
+    <div class="resumen">
+      <section class="resumen__tarjeta tarjeta" data-tarjeta="menu" aria-labelledby="titulo-menu">
+        <h2 class="resumen__rotulo t-detalle" id="titulo-menu">
+          <span class="resumen__icono resumen__icono--menu icono-mascara" aria-hidden="true"></span>
+          Menú del día
+        </h2>
+        <p class="resumen__valor t-titulo-seccion" data-campo="nombre"></p>
+        <p class="resumen__precio t-detalle-medio" data-campo="precio"></p>
+        <div data-campo="control"></div>
+      </section>
+      <section class="resumen__tarjeta tarjeta" data-tarjeta="horario" aria-labelledby="titulo-horario">
+        <h2 class="resumen__rotulo t-detalle" id="titulo-horario">
+          <span class="resumen__icono resumen__icono--horario icono-mascara" aria-hidden="true"></span>
+          Horario
+        </h2>
+        <p class="resumen__valor t-titulo-seccion" data-campo="valor"></p>
+        <p class="resumen__detalle t-meta" data-campo="detalle"></p>
+        <div class="resumen__horas" data-campo="horas" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <div class="filtros desplazable" role="group" aria-label="Filtrar la carta">
+      <button class="chip area-tactil chip--todo t-control" type="button" data-categoria="" aria-pressed="true">
+        <span class="chip__icono icono-mascara" aria-hidden="true"></span>Todo
+      </button>
+      <button class="chip area-tactil chip--bebidas t-control" type="button" data-categoria="bebidas" aria-pressed="false">
+        <span class="chip__icono icono-mascara" aria-hidden="true"></span>Bebidas
+      </button>
+      <button class="chip area-tactil chip--comidas t-control" type="button" data-categoria="comidas" aria-pressed="false">
+        <span class="chip__icono icono-mascara" aria-hidden="true"></span>Comidas
+      </button>
+      <button class="chip area-tactil chip--menu t-control" type="button" data-categoria="menu-del-dia" aria-pressed="false">
+        <span class="chip__icono icono-mascara" aria-hidden="true"></span>Menú del día
+      </button>
+    </div>
+
+    <section class="carta tarjeta" aria-labelledby="titulo-carta">
+      <div class="carta__encabezado">
+        <h2 class="carta__titulo t-titulo-seccion" id="titulo-carta" tabindex="-1">Carta</h2>
+        <p class="carta__fecha t-meta" data-campo="precios"></p>
+      </div>
+
+      <div class="buscador" role="search">
+        <label class="visualmente-oculto" for="buscar">Buscar en la carta</label>
+        <span class="buscador__icono icono-mascara" aria-hidden="true"></span>
+        <input class="buscador__campo t-campo" id="buscar" type="search" placeholder="Buscar en la carta" autocomplete="off">
+      </div>
+
+      <div class="carta__categorias"></div>
+
+      <div role="status">
+        <div class="carta__vacio vacio" hidden>
+          <div class="vacio__ilustracion" aria-hidden="true"></div>
+          <p class="vacio__texto t-parrafo">No encontramos productos con ese nombre.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="pedido" aria-label="Pedido" tabindex="-1">
+    <div role="status">
+      <div class="pedido__aviso tarjeta" hidden>
+        <p class="t-parrafo-chico" data-campo="aviso"></p>
+        <button class="pedido__cerrar-aviso" type="button" aria-label="Cerrar aviso">
+          <span class="pedido__cruz icono-mascara" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="pedido__barra">
+      <div aria-live="polite" aria-atomic="true">
+        <p class="t-control" data-campo="mensaje"></p>
+        <p class="t-meta" data-campo="unidades"></p>
+        <p class="t-titulo-tarjeta" data-campo="total"></p>
+      </div>
+      <button class="pedido__pedir area-tactil boton-whatsapp t-boton" type="button" aria-haspopup="dialog" hidden>
+        Pedir por <span class="visualmente-oculto">WhatsApp</span>
+        <span class="boton-whatsapp__icono icono-mascara" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <dialog class="ticket" aria-labelledby="titulo-ticket">
+    <div class="ticket__papel">
+      <h2 class="ticket__titulo t-titulo-pantalla" id="titulo-ticket">Tu pedido</h2>
+      <p class="ticket__dato t-detalle">Buffet · Campus Wanda</p>
+      <p class="ticket__dato t-detalle" data-campo="fecha"></p>
+      <ul class="ticket__filas"></ul>
+      <p class="ticket__total t-titulo-seccion"><span>Total</span> <span data-campo="total"></span></p>
+      <p class="ticket__dato t-parrafo-chico">El buffet confirma el precio final y el horario de retiro por WhatsApp.</p>
+      <a class="ticket__boton boton-whatsapp t-boton" target="_blank" rel="noopener">
+        Enviar pedido por <span class="visualmente-oculto">WhatsApp (se abre en otra pestaña)</span>
+        <span class="boton-whatsapp__icono icono-mascara" aria-hidden="true"></span>
+      </a>
+      <button class="ticket__boton ticket__seguir t-boton" type="button" data-cerrar>Seguir eligiendo</button>
+    </div>
+  </dialog>
+
+  <template id="plantilla-categoria">
+    <section class="categoria">
+      <h3 class="categoria__titulo t-detalle-medio"></h3>
+      <ul class="categoria__productos"></ul>
+    </section>
+  </template>
+
+  <template id="plantilla-producto">
+    <li class="producto">
+      <span class="producto__icono" aria-hidden="true"><span class="producto__glifo icono-mascara"></span></span>
+      <div class="producto__texto">
+        <p class="t-titulo-tarjeta" data-campo="nombre"></p>
+        <p class="producto__descripcion t-parrafo-chico" data-campo="descripcion"></p>
+      </div>
+      <div class="producto__compra">
+        <p class="producto__precio t-titulo-tarjeta" data-campo="precio"></p>
+        <div data-campo="control"></div>
+      </div>
+    </li>
+  </template>
+
+  <!-- Botón de agregar y control de cantidad: se muestra uno u otro según el pedido. -->
+  <template id="plantilla-control">
+    <div class="control">
+      <button class="control__agregar area-tactil" type="button" data-accion="agregar">
+        <span class="control__mas icono-mascara" aria-hidden="true"></span>
+      </button>
+      <div class="control__cantidad" hidden>
+        <button class="control__boton area-tactil" type="button" data-accion="quitar">
+          <span class="control__menos icono-mascara" aria-hidden="true"></span>
+        </button>
+        <span class="control__numero t-control"></span>
+        <button class="control__boton area-tactil" type="button" data-accion="sumar">
+          <span class="control__mas icono-mascara" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </template>
+
+  <nav class="nav" aria-label="Principal">
+    <ul class="nav__lista">
+      <li>
+        <a class="nav__pestana nav__pestana--inicio t-micro" href="index.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Inicio
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--colectivos t-micro" href="colectivos.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Colectivos
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--buffet t-micro-negrita" href="buffet.html" aria-current="page">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Buffet
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--eventos t-micro" href="eventos.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Eventos
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--stream t-micro" href="stream.html">
+          <!-- Ícono en línea (no máscara) para animar sus partes en vivo. Figma: pestaña Stream. -->
+          <svg class="nav__icono nav__icono--stream" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true" focusable="false">
+            <path class="centro" d="M14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12Z"/>
+            <path class="onda-1" d="M7.5 8C6.5 9 6 10.5 6 12C6 13.5 6.5 15 7.5 16"/>
+            <path class="onda-1" d="M16.5 16C17.5 15 18 13.5 18 12C18 10.5 17.5 9 16.5 8"/>
+            <path class="onda-2" d="M4.5 6C3 7.5 2 9.5 2 12C2 14.5 3 16.5 4.5 18"/>
+            <path class="onda-2" d="M19.5 18C21 16.5 22 14.5 22 12C22 9.5 21 7.5 19.5 6"/>
+          </svg>
+          <span class="nav__texto">Stream</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* Roles tipográficos (docs/sistema-tipografico.md, sección 3).
+   Una clase por rol, aplicada en el HTML. Los CSS de los componentes no definen
+   familia, tamaño, peso ni interlineado. */
+
+/* ---------- Rustica ---------- */
+
+.t-display {
+  font-family: var(--fuente-marca);
+  font-size: var(--texto-display);
+  font-weight: var(--peso-negrita);
+  line-height: var(--interlineado-ajustado);
+}
+
+.t-titulo-pantalla {
+  font-family: var(--fuente-marca);
+  font-size: var(--texto-titulo-pantalla);
+  font-weight: var(--peso-negrita);
+  line-height: var(--interlineado-ajustado);
+}
+
+.t-titulo-seccion {
+  font-family: var(--fuente-marca);
+  font-size: var(--texto-titulo-seccion);
+  font-weight: var(--peso-negrita);
+  line-height: var(--interlineado-normal);
+}
+
+.t-titulo-tarjeta {
+  font-family: var(--fuente-marca);
+  font-size: var(--texto-titulo-tarjeta);
+  font-weight: var(--peso-negrita);
+  line-height: var(--interlineado-normal);
+}
+
+.t-boton {
+  font-family: var(--fuente-marca);
+  font-size: var(--texto-boton);
+  font-weight: var(--peso-negrita);
+  line-height: var(--interlineado-normal);
+}
+
+.t-control {
+  font-family: var(--fuente-marca);
+  font-size: var(--texto-control);
+  font-weight: var(--peso-medio-marca);
+  line-height: var(--interlineado-normal);
+}
+
+.t-etiqueta {
+  font-family: var(--fuente-marca);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-medio-marca);
+  line-height: var(--interlineado-normal);
+}
+
+.t-micro {
+  font-family: var(--fuente-marca);
+  font-size: var(--texto-micro);
+  font-weight: var(--peso-medio-marca);
+  line-height: var(--interlineado-normal);
+}
+
+.t-micro-negrita {
+  font-family: var(--fuente-marca);
+  font-size: var(--texto-micro);
+  font-weight: var(--peso-negrita);
+  line-height: var(--interlineado-normal);
+}
+
+.t-en-vivo {
+  font-family: var(--fuente-marca);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-black);
+  line-height: var(--interlineado-normal);
+  text-transform: uppercase;
+}
+
+/* ---------- Inter ---------- */
+
+.t-parrafo {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-parrafo);
+  font-weight: var(--peso-regular);
+  line-height: var(--interlineado-lectura);
+}
+
+.t-detalle {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-detalle);
+  font-weight: var(--peso-regular);
+  line-height: var(--interlineado-normal);
+}
+
+.t-detalle-medio {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-detalle);
+  font-weight: var(--peso-medio);
+  line-height: var(--interlineado-normal);
+}
+
+.t-parrafo-chico {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-parrafo-chico);
+  font-weight: var(--peso-regular);
+  line-height: var(--interlineado-lectura);
+}
+
+.t-meta {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-meta);
+  font-weight: var(--peso-regular);
+  line-height: var(--interlineado-normal);
+}
+
+.t-meta-medio {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-meta);
+  font-weight: var(--peso-medio);
+  line-height: var(--interlineado-normal);
+}
+
+.t-enlace {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-enlace);
+  font-weight: var(--peso-regular);
+  line-height: var(--interlineado-normal);
+}
+
+.t-enlace-chico {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-enlace-chico);
+  font-weight: var(--peso-regular);
+  line-height: var(--interlineado-normal);
+}
+
+.t-legal {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-legal);
+  font-weight: var(--peso-regular);
+  line-height: var(--interlineado-normal);
+}
+
+.t-campo {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-campo);
+  font-weight: var(--peso-regular);
+  line-height: var(--interlineado-normal);
+}
