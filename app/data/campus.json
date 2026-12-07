@@ -1,0 +1,15 @@
+{
+  "horarioSemanal": {
+    "lunes": { "abre": "08:00", "cierra": "20:00" },
+    "martes": { "abre": "08:00", "cierra": "20:00" },
+    "miercoles": { "abre": "08:00", "cierra": "20:00" },
+    "jueves": { "abre": "08:00", "cierra": "20:00" },
+    "viernes": { "abre": "08:00", "cierra": "20:00" },
+    "sabado": { "abre": "08:00", "cierra": "20:00" },
+    "domingo": null
+  },
+  "feriados": ["2026-12-08"],
+  "horariosEspeciales": [
+    { "fecha": "2026-12-10", "abre": "14:00", "cierra": "18:00" }
+  ]
+}

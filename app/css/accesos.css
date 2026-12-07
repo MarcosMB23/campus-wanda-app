@@ -1,0 +1,71 @@
+/* Accesos rápidos del Inicio. Frame de Figma: "Accesos rápidos (bento)". */
+
+.accesos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Tarjeta: el enlace completo */
+
+.acceso {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 187px;
+  padding: 15px; /* 16 px del frame − 1 px de borde */
+  border-radius: 24px;
+  color: var(--texto-principal);
+  text-decoration: none;
+}
+
+/* Fila superior: ícono en círculo + flecha */
+
+.acceso__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px; /* "Espacio" de 4 px del frame */
+}
+
+.acceso__icono {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--color-circulo);
+}
+
+/* Ícono (máscara de base.css) */
+.acceso__glifo {
+  --color-icono: var(--icono-principal);
+  width: 22px;
+  height: 22px;
+}
+
+/* Color de sección de cada tarjeta */
+
+.acceso--colectivo .acceso__glifo { --icono: url("../assets/icons/colectivo.svg"); }
+.acceso--buffet .acceso__glifo { --icono: url("../assets/icons/taza.svg"); }
+
+.acceso--colectivo { --color-circulo: var(--acento-suave); }
+.acceso--buffet { --color-circulo: var(--seccion-buffet-acento-suave); }
+
+/* Textos */
+
+.acceso__titulo {
+  color: var(--texto-secundario);
+}
+
+.acceso__valor {
+  white-space: nowrap; /* un desborde se nota enseguida en lugar de partir la línea */
+}
+
+.acceso__detalle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}

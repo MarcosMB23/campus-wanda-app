@@ -1,0 +1,107 @@
+/* Eventos y Noticias del Inicio. Frame de Figma: "UI · 01 Inicio (en vivo)";
+   estado vacío: "Novedades vacías". */
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Encabezado: título + "Ver todos" */
+
+.seccion__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+}
+
+.seccion__titulo {
+  min-width: 0; /* si falta lugar, se parte el título y no se empuja el enlace */
+}
+
+.seccion__ver-todos {
+  /* Área táctil de 44 px de alto sin mover el diseño: el padding vertical se compensa con
+     margen negativo. A lo ancho no hace falta (el texto ya mide más de 44 px), así el
+     enlace termina justo en el borde de la fila. */
+  flex-shrink: 0;
+  padding-block: 13px;
+  margin-block: -13px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Carrusel (desplazamiento: .desplazable en base.css), sin movimiento automático. */
+
+.carrusel {
+  gap: 12px;
+  scroll-snap-type: x mandatory;
+}
+
+.carrusel > li {
+  flex: 0 0 240px;
+  display: flex;
+  scroll-snap-align: start;
+}
+
+/* Tarjeta de novedad (enlace completo) */
+
+.novedad {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 9px 13px; /* 10 / 10 / 14 px del frame − 1 px de borde */
+  border-radius: 24px;
+  color: var(--texto-principal);
+  text-decoration: none;
+}
+
+.novedad__imagen {
+  position: relative;
+  height: 100px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--acento-medio); /* sin foto: fondo liso */
+}
+
+.novedad__imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Velo celeste sobre la foto, como en Figma. */
+.novedad__imagen img + .novedad__velo {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--acento-principal) 50%, transparent);
+}
+
+.novedad__etiqueta {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--superficie-tarjeta);
+}
+
+.novedad__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-inline: 6px;
+}
+
+.novedad__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.novedad__dato {
+  color: var(--texto-secundario);
+}

@@ -1,0 +1,118 @@
+/* Tarjeta de estado del campus. Frame de Figma: "Tarjeta Campus (hero)".
+   Estados con data-estado: "abierto", "especial" y "cerrado". */
+
+.estado {
+  display: grid;
+  /* Punto · palabra · línea del día. La palabra ocupa 60 px como mínimo
+     para que la línea empiece a 95 px del borde, como en Figma. */
+  grid-template-columns: 10px minmax(60px, auto) 1fr;
+  align-items: center;
+  min-height: 55px;
+  padding: 8px 24px 8px 9px;
+  border-radius: 28px;
+}
+
+/* Punto de estado */
+
+.estado__punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--estado-abierto);
+}
+
+.estado[data-estado="cerrado"] .estado__punto {
+  background: var(--desactivado-icono);
+}
+
+/* Palabra de estado */
+
+.estado__palabra {
+  margin-inline: 7px 8px;
+  color: var(--texto-principal);
+}
+
+/* Línea del día: barra de avance + horarios */
+
+.estado__linea {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.estado__barra {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--borde-suave);
+  overflow: hidden;
+}
+
+.estado__avance {
+  width: calc(var(--avance, 0) * 100%);
+  height: 100%;
+  border-radius: 3px;
+  background: var(--acento-principal);
+}
+
+.estado[data-estado="cerrado"] .estado__avance {
+  display: none;
+}
+
+/* Fila de horarios (docs/sistema-tipografico.md, "Filas de dos textos"): una sola línea,
+   un texto a cada extremo, nunca se apila. Hay una versión larga y una corta; la corta
+   se muestra solo cuando la larga no entra en el ancho de la fila (container query). */
+
+.estado__horas {
+  container: horas / inline-size;
+}
+
+.estado__fila {
+  justify-content: space-between;
+  column-gap: 8px;
+  white-space: nowrap;
+}
+
+.estado__fila--larga { display: var(--mostrar-larga, flex); }
+.estado__fila--corta { display: var(--mostrar-corta, none); }
+
+/* Ancho que necesita la versión larga de cada estado, en el peor caso medido con Inter 12
+   (hora "14:00" o "20:00", día abreviado más ancho: "dom"), más 1 px. En em de la fila
+   (12 px), así escala con el tamaño de letra del usuario. "-dia": reabre otro día que no
+   es mañana ("Abre mié 8:00"). Abierto y "Abre hoy" no tienen versión corta. */
+
+@container horas (width < 15.8em) {  /* 189 px: "Cerró 20:00 · Abre mañana 14:00" */
+  [data-fila="tras-cierre"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
+}
+
+@container horas (width < 14.1em) {  /* 169 px: "Cerró 20:00 · Abre dom 14:00" */
+  [data-fila="tras-cierre-dia"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
+}
+
+@container horas (width < 15.9em) {  /* 191 px: "Hoy cerrado · Abre mañana 14:00" */
+  [data-fila="sin-horario"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
+}
+
+@container horas (width < 14.25em) { /* 171 px: "Hoy cerrado · Abre dom 14:00" */
+  [data-fila="sin-horario-dia"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
+}
+
+@container horas (width < 13.55em) { /* 163 px: "Feriado · Abre mañana 14:00" */
+  [data-fila="feriado"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
+}
+
+@container horas (width < 11.9em) {  /* 143 px: "Feriado · Abre dom 14:00" */
+  [data-fila="feriado-dia"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
+}
+
+@container horas (width < 14.2em) {  /* 170 px: "Especial · 14:00 · Cierra 20:00" */
+  [data-fila="especial"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
+}
+
+.estado__hora-inicio {
+  color: var(--texto-secundario);
+}
+
+.estado__hora-fin {
+  color: var(--texto-principal);
+}

@@ -1,0 +1,65 @@
+{
+  "eventos": [
+    {
+      "id": "taller-radio",
+      "titulo": "Taller de radio para estudiantes",
+      "fecha": "2026-12-02",
+      "inicio": "15:00",
+      "fin": "17:00",
+      "imagen": "assets/img/evento-radio.jpg",
+      "alt": "Micrófono y auriculares de estudio sobre una mesa"
+    },
+    {
+      "id": "orientacion-vocacional",
+      "titulo": "Charla de orientación vocacional",
+      "fecha": "2026-12-03",
+      "inicio": "10:00",
+      "fin": "12:00",
+      "imagen": "assets/img/evento-orientacion.jpg",
+      "alt": "Orientador vocacional hablando con un micrófono frente a estudiantes"
+    },
+    {
+      "id": "torneo-juegos-de-mesa",
+      "titulo": "Torneo de juegos de mesa",
+      "fecha": "2026-12-12",
+      "inicio": "15:00"
+    },
+    {
+      "id": "muestra-taller-radio",
+      "titulo": "Muestra de fin de año del taller de radio",
+      "fecha": "2026-12-16",
+      "inicio": "17:00",
+      "fin": "19:00",
+      "imagen": "assets/img/evento-radio.jpg",
+      "alt": "Micrófono y auriculares de estudio sobre una mesa"
+    },
+    {
+      "id": "juegos-terraza",
+      "titulo": "Jornada de juegos en la terraza",
+      "fecha": "2026-12-19",
+      "inicio": "16:00",
+      "fin": "19:00"
+    }
+  ],
+  "noticias": [
+    {
+      "id": "mesa-ping-pong",
+      "titulo": "Nueva mesa de ping-pong en el campus",
+      "fecha": "2026-12-02",
+      "imagen": "assets/img/noticia-ping-pong.jpg",
+      "alt": "Dos personas jugando al ping-pong al aire libre"
+    },
+    {
+      "id": "bolsas-campus",
+      "titulo": "Llegaron las bolsas del Campus Estudiantil",
+      "fecha": "2026-12-01",
+      "imagen": "assets/img/noticia-bolsa.jpg",
+      "alt": "Bolsa de tela con el logo del Campus Estudiantil sobre el pasto"
+    },
+    {
+      "id": "horario-vacaciones",
+      "titulo": "Nuevo horario del campus en vacaciones",
+      "fecha": "2026-11-28"
+    }
+  ]
+}
