@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stream · Campus Estudiantil Wanda</title>
+  <link rel="stylesheet" href="https://use.typekit.net/mun5wrn.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tipografia.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/stream.css">
+  <script type="module" src="js/stream.js"></script>
+</head>
+<body class="pagina-stream">
+  <header class="encabezado-stream">
+    <!-- Contenedor con alto fijo: la imagen se va a reemplazar por un SVG animado. -->
+    <div class="encabezado-stream__imagen">
+      <img src="assets/stream@2x.png" srcset="assets/stream@2x.png 2x, assets/stream@3x.png 3x" width="370" height="65" alt="">
+    </div>
+    <h1 class="visualmente-oculto">Stream</h1>
+  </header>
+
+  <main>
+    <div class="pestanas desplazable" role="tablist" aria-label="Secciones de Stream">
+      <button class="pestana area-tactil t-control" type="button" role="tab" id="pestana-ahora" aria-controls="panel-ahora" data-panel="ahora">Ahora</button>
+      <button class="pestana area-tactil t-control" type="button" role="tab" id="pestana-programacion" aria-controls="panel-programacion" data-panel="programacion">Programación</button>
+      <button class="pestana area-tactil t-control" type="button" role="tab" id="pestana-destacados" aria-controls="panel-destacados" data-panel="destacados">Destacados</button>
+    </div>
+
+    <!-- ---------- Ahora ---------- -->
+    <section class="panel" role="tabpanel" id="panel-ahora" aria-labelledby="pestana-ahora" tabindex="0">
+      <article class="vivo" aria-labelledby="titulo-vivo" hidden>
+        <img class="vivo__foto" src="" alt="" width="328" height="420">
+        <div class="vivo__estado">
+          <span class="en-vivo t-en-vivo"><span class="en-vivo__punto" aria-hidden="true"></span>En vivo</span>
+          <span class="vivo__desde t-etiqueta" data-campo="desde"></span>
+        </div>
+        <div class="vivo__info">
+          <h2 class="t-titulo-pantalla" id="titulo-vivo" data-campo="titulo"></h2>
+          <ul class="etiquetas" data-campo="etiquetas"></ul>
+        </div>
+        <button class="vivo__ver" type="button" aria-haspopup="dialog">
+          <span class="vivo__circulo" aria-hidden="true"><span class="vivo__play icono-mascara"></span></span>
+          <span class="t-etiqueta">Ver en vivo</span>
+        </button>
+      </article>
+
+      <article class="sin-vivo tarjeta" aria-labelledby="titulo-sin-vivo" hidden>
+        <img class="sin-vivo__ilustracion" src="assets/img/sin-transmision.png" width="109" height="98" alt="">
+        <div class="sin-vivo__texto">
+          <h2 class="t-titulo-pantalla" id="titulo-sin-vivo">Sin transmisión ahora</h2>
+          <p class="t-parrafo" data-campo="proxima"></p>
+        </div>
+        <a class="boton boton--oscuro t-boton" target="_blank" rel="noopener" data-canal>
+          Ver canal en YouTube <span class="visualmente-oculto">(se abre en otra pestaña)</span>
+          <span class="boton__youtube icono-mascara" aria-hidden="true"></span>
+        </a>
+      </article>
+
+      <section class="bloque" aria-labelledby="titulo-resumen-programacion">
+        <div class="bloque__encabezado">
+          <h2 class="t-titulo-seccion" id="titulo-resumen-programacion">Programación</h2>
+          <a class="bloque__ver-todo t-enlace" href="#programacion">Ver todo<span class="visualmente-oculto"> la programación</span></a>
+        </div>
+        <ul class="lista tarjeta" data-lista="resumen"></ul>
+      </section>
+
+      <section class="bloque" aria-labelledby="titulo-carrusel-destacados">
+        <h2 class="t-titulo-seccion" id="titulo-carrusel-destacados">Destacados del stream</h2>
+        <ul class="carrusel-destacados desplazable" data-lista="carrusel"></ul>
+      </section>
+    </section>
+
+    <!-- ---------- Programación ---------- -->
+    <section class="panel" role="tabpanel" id="panel-programacion" aria-labelledby="pestana-programacion" tabindex="0" hidden>
+      <p class="ayuda t-parrafo-chico">Las transmisiones que ya pasaron se ocultan solas.</p>
+      <section class="bloque" aria-labelledby="titulo-hoy" data-grupo="hoy">
+        <h2 class="t-titulo-seccion" id="titulo-hoy">Hoy</h2>
+        <ul class="transmisiones" data-lista="hoy"></ul>
+      </section>
+      <section class="bloque" aria-labelledby="titulo-proximas" data-grupo="proximas">
+        <h2 class="t-titulo-seccion" id="titulo-proximas">Próximas</h2>
+        <ul class="transmisiones" data-lista="proximas"></ul>
+      </section>
+      <p class="ayuda t-parrafo" data-campo="sin-programacion" hidden>No hay transmisiones programadas.</p>
+    </section>
+
+    <!-- ---------- Destacados ---------- -->
+    <section class="panel" role="tabpanel" id="panel-destacados" aria-labelledby="pestana-destacados" tabindex="0" hidden>
+      <p class="ayuda t-parrafo-chico">Clips e imágenes de las últimas transmisiones.</p>
+      <div class="grilla">
+        <ul class="grilla__columna" data-lista="columna-a"></ul>
+        <ul class="grilla__columna" data-lista="columna-b"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Una sola ventana para la transmisión, las imágenes y los clips: el contenido se arma
+       al abrir y se borra al cerrar (así el video deja de sonar). -->
+  <dialog class="visor" aria-labelledby="titulo-visor">
+    <button class="visor__cerrar" type="button" aria-label="Cerrar" data-cerrar>
+      <span class="visor__cruz icono-mascara" aria-hidden="true"></span>
+    </button>
+    <div class="visor__cuerpo"></div>
+  </dialog>
+
+  <!-- ---------- Plantillas ---------- -->
+
+  <template id="plantilla-fila">
+    <li class="fila">
+      <span class="fecha" aria-hidden="true"><span class="fecha__dia t-titulo-seccion"></span><span class="fecha__mes t-micro-negrita"></span></span>
+      <div class="fila__texto">
+        <h3 class="t-titulo-tarjeta" data-campo="titulo"></h3>
+        <p class="t-meta" data-campo="cuando"></p>
+      </div>
+      <button class="agendar" type="button">
+        <span class="agendar__icono icono-mascara" aria-hidden="true"></span>
+      </button>
+    </li>
+  </template>
+
+  <template id="plantilla-transmision">
+    <li class="transmision tarjeta">
+      <span class="fecha fecha--grande" aria-hidden="true"><span class="fecha__dia t-titulo-seccion"></span><span class="fecha__mes t-micro-negrita"></span></span>
+      <div class="transmision__texto">
+        <span class="en-vivo en-vivo--chica t-en-vivo" hidden><span class="en-vivo__punto" aria-hidden="true"></span>En vivo ahora</span>
+        <h3 class="t-titulo-tarjeta" data-campo="titulo"></h3>
+        <p class="transmision__descripcion t-parrafo-chico" data-campo="descripcion"></p>
+        <p class="datos t-meta">
+          <span class="dato"><span class="dato__icono dato__icono--hora icono-mascara" aria-hidden="true"></span><span data-campo="cuando"></span></span>
+          <span class="dato"><span class="dato__icono dato__icono--lugar icono-mascara" aria-hidden="true"></span><span data-campo="lugar"></span></span>
+        </p>
+      </div>
+      <button class="agendar" type="button">
+        <span class="agendar__icono icono-mascara" aria-hidden="true"></span>
+      </button>
+    </li>
+  </template>
+
+  <template id="plantilla-destacado">
+    <li class="destacado">
+      <button class="destacado__boton" type="button" aria-haspopup="dialog">
+        <span class="destacado__miniatura">
+          <span class="tipo t-etiqueta"><span class="tipo__icono icono-mascara" aria-hidden="true"></span><span data-campo="tipo"></span></span>
+          <span class="destacado__play" aria-hidden="true"><span class="destacado__play-icono icono-mascara"></span></span>
+        </span>
+        <span class="destacado__titulo t-titulo-tarjeta" data-campo="titulo"></span>
+        <span class="destacado__fecha t-meta" data-campo="fecha"></span>
+      </button>
+    </li>
+  </template>
+
+  <template id="plantilla-visor-transmision">
+    <div class="visor__contenido">
+      <div class="visor__encabezado">
+        <p class="vivo__estado vivo__estado--visor">
+          <span class="en-vivo t-en-vivo"><span class="en-vivo__punto" aria-hidden="true"></span>En vivo</span>
+          <span class="vivo__desde vivo__desde--claro t-etiqueta" data-campo="desde"></span>
+        </p>
+        <h2 class="t-titulo-pantalla" id="titulo-visor" data-campo="titulo"></h2>
+        <ul class="etiquetas" data-campo="etiquetas"></ul>
+      </div>
+      <div class="reproductor reproductor--horizontal" data-campo="reproductor"></div>
+      <a class="boton boton--claro t-boton" target="_blank" rel="noopener" data-campo="youtube">
+        Ver en YouTube <span class="visualmente-oculto">(se abre en otra pestaña)</span>
+        <span class="boton__youtube icono-mascara" aria-hidden="true"></span>
+      </a>
+    </div>
+  </template>
+
+  <template id="plantilla-visor-imagen">
+    <div class="visor__contenido">
+      <img class="visor__imagen" src="" alt="" width="328" height="328">
+      <div class="visor__info">
+        <span class="tipo tipo--claro t-etiqueta"><span class="tipo__icono tipo__icono--imagen icono-mascara" aria-hidden="true"></span>Imagen</span>
+        <h2 class="t-titulo-pantalla" id="titulo-visor" data-campo="titulo"></h2>
+        <p class="t-detalle" data-campo="fecha"></p>
+      </div>
+    </div>
+  </template>
+
+  <template id="plantilla-visor-clip">
+    <div class="visor__contenido">
+      <div class="reproductor reproductor--vertical" data-campo="reproductor"></div>
+      <div class="visor__info">
+        <span class="tipo tipo--claro t-etiqueta"><span class="tipo__icono tipo__icono--clip icono-mascara" aria-hidden="true"></span>Clip</span>
+        <h2 class="t-titulo-pantalla" id="titulo-visor" data-campo="titulo"></h2>
+        <p class="visor__origen t-detalle" data-campo="origen"></p>
+        <p class="t-parrafo" data-campo="descripcion"></p>
+      </div>
+      <a class="boton boton--claro t-boton" target="_blank" rel="noopener" data-campo="youtube">
+        Ver en YouTube <span class="visualmente-oculto">(se abre en otra pestaña)</span>
+        <span class="boton__youtube icono-mascara" aria-hidden="true"></span>
+      </a>
+    </div>
+  </template>
+
+  <nav class="nav" aria-label="Principal">
+    <ul class="nav__lista">
+      <li>
+        <a class="nav__pestana nav__pestana--inicio t-micro" href="index.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Inicio
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--colectivos t-micro" href="colectivos.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Colectivos
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--buffet t-micro" href="buffet.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Buffet
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--eventos t-micro" href="eventos.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Eventos
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--stream t-micro-negrita" href="stream.html" aria-current="page">
+          <!-- Ícono en línea (no máscara) para animar sus partes en vivo. Figma: pestaña Stream. -->
+          <svg class="nav__icono nav__icono--stream" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true" focusable="false">
+            <path class="centro" d="M14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12Z"/>
+            <path class="onda-1" d="M7.5 8C6.5 9 6 10.5 6 12C6 13.5 6.5 15 7.5 16"/>
+            <path class="onda-1" d="M16.5 16C17.5 15 18 13.5 18 12C18 10.5 17.5 9 16.5 8"/>
+            <path class="onda-2" d="M4.5 6C3 7.5 2 9.5 2 12C2 14.5 3 16.5 4.5 18"/>
+            <path class="onda-2" d="M19.5 18C21 16.5 22 14.5 22 12C22 9.5 21 7.5 19.5 6"/>
+          </svg>
+          <span class="nav__texto">Stream</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</body>
+</html>
