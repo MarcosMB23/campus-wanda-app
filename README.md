@@ -7,6 +7,8 @@ Es el Eje 4 (Ecosistema Digital) del Trabajo Final de Grado de Diseño Gráfico 
 La app es una herramienta de apoyo: el uso del campus no depende de ella. Complementa la señalética con información que cambia o que se consulta fuera del edificio.
 
 ## Abrir en local
+Sumar un canal de conexión entre el Campus Estudiantil y sus estudiantes que reduzca la incertidumbre del día a día: cuándo pasa el próximo colectivo, si se puede almorzar en el campus, qué actividades hay. Facilita esos procesos tanto dentro como fuera del campus.
+No es una app de colectivos ni de pedidos de comida. Cada función existe para contribuir a la permanencia de los estudiantes en el campus y a una experiencia más amena. Es una herramienta de apoyo: el uso del campus no depende de ella.
 
 La app usa módulos de JavaScript y lee los datos con `fetch`, así que tiene que servirse por HTTP: abriendo `index.html` con doble clic no carga los datos.
 
