@@ -1,0 +1,138 @@
+/* Barra de navegación flotante. Frame de Figma: "Barra de navegación (flotante)". */
+
+/* Degradé que separa el contenido de la barra (decorativo). */
+body::after {
+  content: "";
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  height: 140px;
+  background: linear-gradient(180deg, transparent, var(--azul-100));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.nav {
+  position: fixed;
+  bottom: 16px;
+  inset-inline: 0;
+  z-index: 2;
+  width: calc(100% - 32px);
+  max-width: 448px; /* 480 px de columna − 16 px por lado */
+  margin-inline: auto;
+  padding-inline: 8px;
+  border: 1px solid var(--borde-suave);
+  border-radius: 34px;
+  background: color-mix(in srgb, var(--superficie-tarjeta) 94%, transparent);
+  box-shadow: 0 8px 24px -4px color-mix(in srgb, var(--sombra) 16%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.nav__lista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 66px; /* 68 px del frame − 2 px de borde */
+}
+
+.nav__lista > li {
+  flex: 0 1 62px;
+  min-width: 44px;
+}
+
+.nav__pestana {
+  --color-seccion: var(--navegacion-activa);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  min-height: 56px;
+  border-radius: 28px;
+  color: var(--navegacion-inactiva);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav__pestana[aria-current="page"] {
+  color: var(--color-seccion);
+}
+
+/* Color de cada sección en la pestaña activa. */
+.nav__pestana--inicio {
+  --color-seccion: var(--azul-900);
+}
+
+.nav__pestana--buffet {
+  --color-seccion: var(--buffet-rojo-accesible);
+}
+
+.nav__pestana--stream {
+  --color-seccion: var(--seccion-stream-oscuro);
+}
+
+/* Íconos: toman el color del texto de la pestaña. Los de máscara (base.css) definen
+   --icono; el de Stream es un <svg> en línea con stroke="currentColor". */
+.nav__icono {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.nav__pestana--inicio     { --icono: url("../assets/icons/inicio.svg"); }
+.nav__pestana--colectivos { --icono: url("../assets/icons/colectivos.svg"); }
+.nav__pestana--buffet     { --icono: url("../assets/icons/buffet.svg"); }
+.nav__pestana--eventos    { --icono: url("../assets/icons/eventos.svg"); }
+
+/* ---------- Stream en vivo ----------
+   La barra recibe data-en-vivo="true" (js/en-vivo.js). Color base de las 5 partes: rojo.
+   Un solo @keyframes para todas las partes, con desfase: centro → onda-1 → onda-2. Cada
+   parte se enciende rápido, se mantiene y se apaga despacio (estela), así hay dos partes
+   en rojo a la vez mientras la onda avanza. 3 ciclos; al terminar (4,7 s) la animación se
+   suelta y queda el color base: todo el ícono fijo en rojo. El centro no tiene relleno,
+   así que solo se anima stroke. */
+
+.nav__icono--stream {
+  /* Único valor a ajustar: el desfase entre partes. El ciclo va en proporción (1,4 s = 5,6 × 250 ms). */
+  --vivo-desfase: 250ms;
+  --vivo-ciclo: calc(var(--vivo-desfase) * 5.6);
+}
+
+.nav__icono--stream > .centro { --vivo-retraso: 0ms; }
+.nav__icono--stream > .onda-1 { --vivo-retraso: var(--vivo-desfase); }
+.nav__icono--stream > .onda-2 { --vivo-retraso: calc(var(--vivo-desfase) * 2); }
+
+.nav[data-en-vivo="true"] .nav__icono--stream > * {
+  stroke: var(--estado-en-vivo);
+}
+
+@keyframes vivo-pulso {
+  0%   { stroke: currentColor; }
+  10%  { stroke: var(--estado-en-vivo); } /* se enciende (~140 ms) */
+  35%  { stroke: var(--estado-en-vivo); } /* se mantiene */
+  60%  { stroke: currentColor; }          /* se apaga (~350 ms), dejando estela */
+  100% { stroke: currentColor; }          /* pausa hasta el próximo ciclo */
+}
+
+/* backwards: durante el retraso inicial las ondas se ven en currentColor, no en el rojo base. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav[data-en-vivo="true"] .nav__icono--stream > * {
+    animation: vivo-pulso var(--vivo-ciclo) ease-in-out var(--vivo-retraso) 3 backwards;
+  }
+}
+
+/* Con prefers-reduced-motion: reduce no hay animación: queda el estado fijo en rojo.
+   Modo demo (data-demo="true", desde stream.json) y pruebas (?animar=siempre): sin límite y
+   sin tener en cuenta reduced-motion. */
+.nav[data-en-vivo="true"]:is([data-demo="true"], [data-animar="siempre"]) .nav__icono--stream > * {
+  animation: vivo-pulso var(--vivo-ciclo) ease-in-out var(--vivo-retraso) infinite backwards;
+}
+
+@media (forced-colors: active) {
+  .nav__pestana[aria-current="page"] .nav__icono {
+    background-color: LinkText;
+  }
+}
