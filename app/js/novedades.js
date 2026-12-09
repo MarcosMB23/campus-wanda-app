@@ -1,53 +1,38 @@
 // Eventos y Noticias del Inicio.
-// Lee data/novedades.json. La fecha y la hora simuladas se manejan en reloj.js.
+// Lee data/novedades.json; qué se muestra y las etiquetas salen de novedades-datos.js (lo
+// mismo que usa la sección Eventos). La fecha y la hora simuladas se manejan en reloj.js.
 // Prueba del estado vacío: ?novedades=vacio.
 
-import { diasEntre, formatoDiaMes, formatoFechaCorta, ahora, cadaMinuto, cargarJSON, parametro, porFechaYHora, sigueVigente } from './reloj.js';
+import { formatoFechaCorta, ahora, cadaMinuto, cargarJSON, parametro } from './reloj.js';
+import { etiquetaRelativa, eventosVigentes, hora, noticiasPublicadas } from './novedades-datos.js';
+import { ponerFoto } from './imagenes.js';
 
-// "Hoy", "Mañana" / "Ayer" o "dd/mm".
-function etiquetaRelativa(hoy, fecha, { manana, ayer }) {
-  const dias = diasEntre(hoy, fecha);
-  if (dias === 0) return 'Hoy';
-  if (manana && dias === 1) return 'Mañana';
-  if (ayer && dias === -1) return 'Ayer';
-  return formatoDiaMes(fecha);
-}
+const ANCHO_FOTO = '220px'; // ancho de la foto en la tarjeta (sizes del srcset)
 
-// Eventos que no terminaron: se muestran hasta "fin" o, si no tiene, hasta el final del día.
 function eventosVisibles(eventos, momento) {
-  const { fecha } = momento;
-  return eventos
-    .filter((e) => sigueVigente(e, momento))
-    .sort(porFechaYHora)
-    .map((e) => ({
-      ...e,
-      href: `eventos.html#${e.id}`,
-      etiqueta: etiquetaRelativa(fecha, e.fecha, { manana: true }),
-      dato: `${formatoFechaCorta(e.fecha)} · ${e.inicio.replace(/^0/, '')}`,
-    }));
+  return eventosVigentes(eventos, momento).map((e) => ({
+    ...e,
+    href: `evento.html?id=${encodeURIComponent(e.id)}`,
+    etiqueta: etiquetaRelativa(momento.fecha, e.fecha, { manana: true }),
+    dato: `${formatoFechaCorta(e.fecha)} · ${hora(e.inicio)}`,
+  }));
 }
 
-// Noticias ya publicadas, de la más nueva a la más vieja.
-function noticiasVisibles(noticias, { fecha }) {
-  return noticias
-    .filter((n) => diasEntre(fecha, n.fecha) <= 0)
-    .sort((a, b) => b.fecha.localeCompare(a.fecha))
-    .map((n) => ({
-      ...n,
-      href: `eventos.html#${n.id}`,
-      etiqueta: etiquetaRelativa(fecha, n.fecha, { ayer: true }),
-      dato: 'Leer más',
-      datoEsEnlace: true,
-    }));
+function noticiasVisibles(noticias, momento) {
+  return noticiasPublicadas(noticias, momento).map((n) => ({
+    ...n,
+    href: `noticia.html?id=${encodeURIComponent(n.id)}`,
+    etiqueta: etiquetaRelativa(momento.fecha, n.publicada, { ayer: true }),
+    dato: 'Leer más',
+    datoEsEnlace: true,
+  }));
 }
 
 function crearTarjeta(plantilla, item) {
   const tarjeta = plantilla.content.firstElementChild.cloneNode(true);
   tarjeta.querySelector('a').href = item.href;
   if (item.imagen) {
-    const img = tarjeta.querySelector('img');
-    img.src = item.imagen;
-    img.alt = item.alt ?? '';
+    ponerFoto(tarjeta.querySelector('img'), item.imagen, { sizes: ANCHO_FOTO, alt: item.alt ?? '' });
   } else {
     tarjeta.querySelector('img').remove();
   }

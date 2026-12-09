@@ -3,7 +3,7 @@
   "lineas": [
     {
       "nombre": "Esperanza",
-      "destino": "Pto. Esperanza",
+      "destino": "Puerto Esperanza",
       "dias": ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado"],
       "pasadas": ["06:10", "14:25", "15:25", "16:25", "17:25", "18:25", "19:25"]
     },

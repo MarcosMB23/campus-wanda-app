@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evento · Campus Estudiantil Wanda</title>
+  <!-- Script clásico, sin defer ni module: registra pagereveal antes del primer dibujado. -->
+  <script src="js/transiciones.js"></script>
+  <link rel="stylesheet" href="https://use.typekit.net/mun5wrn.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/transiciones.css">
+  <link rel="stylesheet" href="css/tipografia.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/eventos.css">
+  <script type="module" src="js/evento.js"></script>
+  <script type="module" src="js/en-vivo.js"></script>
+</head>
+<body class="pagina-eventos pagina-detalle">
+  <div class="fondo" aria-hidden="true"></div>
+  <header>
+    <img
+      src="assets/logo@2x.png"
+      srcset="assets/logo@2x.png 2x, assets/logo@3x.png 3x"
+      width="100"
+      height="28"
+      alt="Campus Estudiantil">
+  </header>
+  <main class="detalle" hidden>
+    <div class="detalle__foto foto-evento">
+      <img src="" alt="" width="328" height="210" decoding="async" data-campo="foto">
+      <button class="volver" type="button" aria-label="Volver">
+        <span class="volver__flecha icono-mascara" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="etiquetas" data-campo="etiquetas"></p>
+    <h1 class="t-titulo-pantalla" data-campo="titulo"></h1>
+
+    <dl class="datos tarjeta">
+      <div class="datos__fila"><dt class="t-detalle">Fecha</dt><dd class="t-detalle-medio" data-campo="fecha"></dd></div>
+      <div class="datos__fila"><dt class="t-detalle">Horario</dt><dd class="t-detalle-medio" data-campo="horario"></dd></div>
+      <div class="datos__fila"><dt class="t-detalle">Lugar</dt><dd class="t-detalle-medio" data-campo="lugar"></dd></div>
+      <div class="datos__fila"><dt class="t-detalle">Organiza</dt><dd class="t-detalle-medio" data-campo="organiza"></dd></div>
+    </dl>
+
+    <div class="detalle__cupo tarjeta" data-campo="cupo" hidden></div>
+
+    <p class="detalle__descripcion t-parrafo" data-campo="descripcion"></p>
+    <p class="detalle__aviso t-detalle-medio" data-campo="aviso" hidden></p>
+
+    <!-- Inscripción hecha desde este navegador (simulada para el MVP) -->
+    <div class="anotado" data-campo="anotado" hidden>
+      <span class="anotado__icono" aria-hidden="true"><span class="anotado__check icono-mascara"></span></span>
+      <span class="anotado__texto">
+        <span class="t-titulo-tarjeta">Ya te anotaste</span>
+        <span class="anotado__dato t-meta" data-campo="anotado-dato"></span>
+      </span>
+    </div>
+
+    <div class="acciones">
+      <a class="boton boton--oscuro t-boton" data-accion="anotarme" hidden>Anotarme</a>
+      <button class="boton t-boton" type="button" data-accion="agendar" hidden>Agendar</button>
+      <button class="cancelar t-enlace" type="button" data-accion="cancelar" aria-haspopup="dialog" hidden>Cancelar inscripción</button>
+    </div>
+  </main>
+
+  <dialog class="confirmar tarjeta" aria-labelledby="titulo-cancelar">
+    <h2 class="t-titulo-seccion" id="titulo-cancelar"></h2>
+    <div class="confirmar__botones">
+      <button class="boton boton--oscuro t-boton" type="button" data-accion="si-cancelar">Sí, cancelar</button>
+      <button class="boton t-boton" type="button" data-cerrar>No</button>
+    </div>
+  </dialog>
+
+  <main class="detalle-error" hidden>
+    <h1 class="t-titulo-pantalla">No encontramos el evento</h1>
+    <p class="t-parrafo">Puede que ya haya pasado o que el enlace esté incompleto.</p>
+    <a class="boton boton--oscuro t-boton" href="eventos.html">Ver eventos</a>
+  </main>
+
+  <template id="plantilla-cupo">
+    <span class="cupo">
+      <span class="cupo__texto">
+        <span class="cupo__quedan" data-campo="quedan"></span>
+        <span class="cupo__anotados t-meta" data-campo="anotados"></span>
+      </span>
+      <span class="cupo__personas" aria-hidden="true"></span>
+    </span>
+  </template>
+  <nav class="nav" aria-label="Principal">
+    <ul class="nav__lista">
+      <li>
+        <a class="nav__pestana nav__pestana--inicio t-micro" href="index.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Inicio
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--colectivos t-micro" href="colectivos.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Colectivos
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--buffet t-micro" href="buffet.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Buffet
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--eventos t-micro-negrita" href="eventos.html" aria-current="page">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Eventos
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--stream t-micro" href="stream.html">
+          <!-- Ícono en línea (no máscara) para animar sus partes en vivo. Figma: pestaña Stream. -->
+          <svg class="nav__icono nav__icono--stream" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true" focusable="false">
+            <path class="centro" d="M14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12Z"/>
+            <path class="onda-1" d="M7.5 8C6.5 9 6 10.5 6 12C6 13.5 6.5 15 7.5 16"/>
+            <path class="onda-1" d="M16.5 16C17.5 15 18 13.5 18 12C18 10.5 17.5 9 16.5 8"/>
+            <path class="onda-2" d="M4.5 6C3 7.5 2 9.5 2 12C2 14.5 3 16.5 4.5 18"/>
+            <path class="onda-2" d="M19.5 18C21 16.5 22 14.5 22 12C22 9.5 21 7.5 19.5 6"/>
+          </svg>
+          <span class="nav__texto">Stream</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</body>
+</html>

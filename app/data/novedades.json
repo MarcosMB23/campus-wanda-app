@@ -3,26 +3,55 @@
     {
       "id": "taller-radio",
       "titulo": "Taller de radio para estudiantes",
-      "fecha": "2026-12-02",
+      "fecha": "2026-12-09",
       "inicio": "15:00",
       "fin": "17:00",
-      "imagen": "assets/img/evento-radio.jpg",
-      "alt": "Micrófono y auriculares de estudio sobre una mesa"
+      "lugar": "Sala de streaming · planta baja",
+      "organiza": "Campus Estudiantil",
+      "descripcion": "Aprendé a armar un programa de radio: guion, locución y edición. No hace falta experiencia previa. Lo que grabemos sale en el stream del campus.",
+      "imagen": "assets/img/evento-radio-436.webp",
+      "alt": "Micrófono y auriculares de estudio sobre una mesa",
+      "destacado": true,
+      "cupo": { "total": 20, "anotados": 14 }
     },
     {
       "id": "orientacion-vocacional",
       "titulo": "Charla de orientación vocacional",
-      "fecha": "2026-12-03",
+      "fecha": "2026-12-10",
       "inicio": "10:00",
-      "fin": "12:00",
-      "imagen": "assets/img/evento-orientacion.jpg",
-      "alt": "Orientador vocacional hablando con un micrófono frente a estudiantes"
+      "fin": "11:30",
+      "lugar": "Aula 1 · planta alta",
+      "organiza": "Campus Estudiantil",
+      "descripcion": "Carreras, oficios y becas para después de la secundaria. Vienen estudiantes de la UNaM y del instituto de Wanda a contar su experiencia.",
+      "imagen": "assets/img/evento-orientacion-436.webp",
+      "alt": "Orientador vocacional hablando con un micrófono frente a estudiantes",
+      "cupo": null
+    },
+    {
+      "id": "torneo-ping-pong",
+      "titulo": "Torneo de ping-pong",
+      "fecha": "2026-12-11",
+      "inicio": "17:00",
+      "fin": "19:00",
+      "lugar": "Terraza",
+      "organiza": "Campus Estudiantil",
+      "descripcion": "Primer torneo en las mesas nuevas de la terraza. Partidos a 11 puntos, por eliminación. Las paletas y las pelotas las pone el campus.",
+      "imagen": "assets/img/ping-pong-656.webp",
+      "alt": "Dos personas jugando al ping-pong al aire libre",
+      "cupo": { "total": 16, "anotados": 16 }
     },
     {
       "id": "torneo-juegos-de-mesa",
       "titulo": "Torneo de juegos de mesa",
       "fecha": "2026-12-12",
-      "inicio": "15:00"
+      "inicio": "15:00",
+      "fin": "18:00",
+      "lugar": "Terraza",
+      "organiza": "Campus Estudiantil",
+      "descripcion": "Una tarde de juegos de mesa por equipos, con premios para los primeros puestos. Podés traer tu juego favorito.",
+      "imagen": "assets/img/torneo-juegos-mesa-720.webp",
+      "alt": "Ilustración de estudiantes jugando juegos de mesa en un torneo, con un trofeo sobre la mesa",
+      "cupo": null
     },
     {
       "id": "muestra-taller-radio",
@@ -30,36 +59,71 @@
       "fecha": "2026-12-16",
       "inicio": "17:00",
       "fin": "19:00",
-      "imagen": "assets/img/evento-radio.jpg",
-      "alt": "Micrófono y auriculares de estudio sobre una mesa"
+      "lugar": "Sala de streaming · planta baja",
+      "organiza": "Campus Estudiantil",
+      "descripcion": "Los estudiantes del taller presentan en vivo los programas que armaron durante el año.",
+      "imagen": "assets/img/evento-radio-436.webp",
+      "alt": "Micrófono y auriculares de estudio sobre una mesa",
+      "cupo": null
     },
     {
       "id": "juegos-terraza",
       "titulo": "Jornada de juegos en la terraza",
       "fecha": "2026-12-19",
       "inicio": "16:00",
-      "fin": "19:00"
+      "fin": "19:00",
+      "lugar": "Terraza",
+      "organiza": "Campus Estudiantil",
+      "descripcion": "Juegos de mesa, cartas y música para despedir el año. Hay que anotarse para organizar las mesas.",
+      "imagen": "assets/img/juegos-terraza-720.webp",
+      "alt": "Ilustración de estudiantes jugando juegos de mesa y cartas en una terraza al atardecer, con guirnaldas de luces",
+      "cupo": { "total": 100, "anotados": 88 }
     }
   ],
   "noticias": [
     {
-      "id": "mesa-ping-pong",
-      "titulo": "Nueva mesa de ping-pong en el campus",
-      "fecha": "2026-12-02",
-      "imagen": "assets/img/noticia-ping-pong.jpg",
-      "alt": "Dos personas jugando al ping-pong al aire libre"
+      "id": "mesas-ping-pong",
+      "titulo": "Llegaron al campus las mesas de ping-pong",
+      "publicada": "2026-12-08",
+      "cuerpo": [
+        "Desde esta semana hay dos mesas de ping-pong en la terraza del campus. Se pueden usar en el horario de apertura; las paletas y pelotas se piden en la oficina del Campus Estudiantil, en planta alta.",
+        "El viernes 11 de diciembre se hace el primer torneo. Los lugares ya están completos, pero se va a repetir el mes que viene."
+      ],
+      "imagen": "assets/img/ping-pong-656.webp",
+      "alt": "Dos personas jugando al ping-pong al aire libre",
+      "eventoRelacionado": "torneo-ping-pong"
     },
     {
       "id": "bolsas-campus",
       "titulo": "Llegaron las bolsas del Campus Estudiantil",
-      "fecha": "2026-12-01",
-      "imagen": "assets/img/noticia-bolsa.jpg",
+      "publicada": "2026-12-01",
+      "cuerpo": [
+        "Ya están las bolsas de tela con el logo del campus. Se entregan gratis en la recepción, una por estudiante, hasta agotar stock."
+      ],
+      "imagen": "assets/img/noticia-bolsa-436.webp",
       "alt": "Bolsa de tela con el logo del Campus Estudiantil sobre el pasto"
     },
     {
       "id": "horario-vacaciones",
       "titulo": "Nuevo horario del campus en vacaciones",
-      "fecha": "2026-11-28"
+      "publicada": "2026-11-28",
+      "cuerpo": [
+        "Durante las vacaciones de verano el campus abre de lunes a sábado, de 8:00 a 20:00. Los feriados permanece cerrado.",
+        "Los horarios especiales de cada día se publican en la tarjeta de estado del Inicio."
+      ],
+      "imagen": "assets/img/horario-vacaciones-720.webp",
+      "alt": "Ilustración de un estudiante mirando un cartel con un reloj en la entrada de un campus, en un día de sol"
+    },
+    {
+      "id": "concurso-logo-stream",
+      "titulo": "Abrió el concurso para el logo del stream",
+      "publicada": "2026-11-25",
+      "cuerpo": [
+        "Si te gusta diseñar, podés proponer el logo de la sala de streaming del campus. Las propuestas se reciben hasta el 18 de diciembre en la oficina del Campus Estudiantil.",
+        "El logo ganador se va a usar en las transmisiones y en la señalética de la sala."
+      ],
+      "imagen": "assets/img/concurso-logo-720.webp",
+      "alt": "Collage de stickers con la palabra \"campus\" en distintos estilos y colores, algunos con la etiqueta \"LIVE\""
     }
   ]
 }

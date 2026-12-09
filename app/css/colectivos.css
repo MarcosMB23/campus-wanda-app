@@ -1,0 +1,221 @@
+/* Pantalla Colectivos. Frames de Figma: "UI · 02 Colectivos" (cerradas, línea abierta y sin más
+   servicio). Fondo y encabezado como el Inicio (base.css). */
+
+/* 120 px: espacio de la barra flotante al llegar al final. --relleno-extra (js/colectivos.js):
+   lo que falta para que una tarjeta abierta cerca del final pueda subir hasta arriba. */
+.pagina-colectivos main {
+  padding-bottom: calc(120px + var(--relleno-extra, 0px));
+}
+
+.titulo-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.titulo-pagina__bajada {
+  color: var(--texto-principal); /* sobre el celeste del fondo, el secundario no llega a 4,5:1 */
+}
+
+.lineas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Tarjeta ---------- */
+
+.linea {
+  border-radius: 24px;
+  scroll-margin-top: 16px;
+}
+
+.linea__titulo {
+  font: inherit;
+}
+
+/* Toda la cabecera es el botón: ícono, línea, flecha y próximo colectivo. */
+.linea__cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  padding: 16px; /* 17 px del frame − 1 px de borde de .tarjeta */
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  color: var(--texto-principal);
+  text-align: left;
+  cursor: pointer;
+}
+
+.linea__fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.linea__icono {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--acento-suave);
+}
+
+.linea__glifo {
+  --icono: url("../assets/icons/colectivo.svg");
+  --color-icono: var(--icono-principal);
+  width: 24px;
+  height: 24px;
+}
+
+.linea__nombres {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.linea__destino {
+  color: var(--texto-secundario);
+}
+
+.linea__boton {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--superficie-alterna);
+}
+
+/* flecha.svg apunta a la derecha: abajo cerrada, arriba abierta. */
+.linea__flecha {
+  --icono: url("../assets/icons/flecha.svg");
+  --color-icono: var(--icono-principal);
+  width: 20px;
+  height: 20px;
+  transform: rotate(90deg);
+}
+
+.linea[data-abierta] .linea__flecha {
+  transform: rotate(-90deg);
+}
+
+.linea__proximo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.linea__dato {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.linea__rotulo {
+  color: var(--texto-secundario);
+}
+
+.linea__hora {
+  white-space: nowrap;
+}
+
+/* Píldora "en X min": celeste 700 sobre celeste 100, 4,8:1. */
+.pildora {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 15px;
+  background: var(--acento-suave);
+  color: var(--texto-enlace);
+  white-space: nowrap;
+}
+
+.linea__aviso {
+  color: var(--texto-secundario);
+}
+
+.linea__aviso:empty,
+.pildora:empty,
+.linea__vacio:empty {
+  display: none;
+}
+
+/* Sin más servicio hoy: "Mañana 6:50" en gris, sin píldora. */
+.linea--sin-servicio .linea__hora {
+  color: var(--texto-secundario);
+}
+
+/* ---------- Desplegable ---------- */
+
+/* 0fr → 1fr anima el alto real. Cerrado, visibility lo saca de Tab y de los lectores
+   de pantalla cuando termina de cerrarse. */
+.linea__desplegable {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+.linea[data-abierta] .linea__desplegable {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.linea__interior {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* El borde superior separa la lista del próximo colectivo. */
+.linea__subtitulo {
+  margin-inline: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--borde-suave);
+  color: var(--texto-secundario);
+}
+
+.linea__horarios {
+  margin: 0 16px 16px;
+}
+
+.horario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+}
+
+.horario + .horario {
+  border-top: 1px solid var(--borde-suave);
+}
+
+.horario__falta {
+  color: var(--texto-secundario);
+  text-align: right;
+}
+
+.linea__vacio {
+  margin: 8px 16px 16px;
+  color: var(--texto-secundario);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .linea__desplegable {
+    transition: grid-template-rows 250ms ease-out, visibility 0s 250ms;
+  }
+
+  .linea[data-abierta] .linea__desplegable {
+    transition: grid-template-rows 250ms ease-out, visibility 0s;
+  }
+
+  .linea__flecha {
+    transition: transform 250ms ease-out;
+  }
+}

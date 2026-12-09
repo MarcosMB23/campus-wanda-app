@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noticia · Campus Estudiantil Wanda</title>
+  <!-- Script clásico, sin defer ni module: registra pagereveal antes del primer dibujado. -->
+  <script src="js/transiciones.js"></script>
+  <link rel="stylesheet" href="https://use.typekit.net/mun5wrn.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/transiciones.css">
+  <link rel="stylesheet" href="css/tipografia.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/eventos.css">
+  <script type="module" src="js/noticia.js"></script>
+  <script type="module" src="js/en-vivo.js"></script>
+</head>
+<body class="pagina-eventos pagina-detalle">
+  <div class="fondo" aria-hidden="true"></div>
+  <header>
+    <img
+      src="assets/logo@2x.png"
+      srcset="assets/logo@2x.png 2x, assets/logo@3x.png 3x"
+      width="100"
+      height="28"
+      alt="Campus Estudiantil">
+  </header>
+  <main class="detalle" hidden>
+    <div class="detalle__foto foto-evento">
+      <img src="" alt="" width="328" height="210" decoding="async" data-campo="foto">
+      <button class="volver" type="button" aria-label="Volver">
+        <span class="volver__flecha icono-mascara" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="etiquetas"><span class="etiqueta t-etiqueta">Noticia</span></p>
+    <h1 class="t-titulo-pantalla" data-campo="titulo"></h1>
+    <p class="detalle__publicada t-meta" data-campo="publicada"></p>
+    <div class="detalle__cuerpo" data-campo="cuerpo"></div>
+    <div class="acciones">
+      <a class="boton boton--claro t-boton" data-accion="evento" hidden>Ver el evento</a>
+    </div>
+  </main>
+
+  <main class="detalle-error" hidden>
+    <h1 class="t-titulo-pantalla">No encontramos la noticia</h1>
+    <p class="t-parrafo">Puede que el enlace esté incompleto.</p>
+    <a class="boton boton--oscuro t-boton" href="eventos.html?ver=noticias">Ver noticias</a>
+  </main>
+  <nav class="nav" aria-label="Principal">
+    <ul class="nav__lista">
+      <li>
+        <a class="nav__pestana nav__pestana--inicio t-micro" href="index.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Inicio
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--colectivos t-micro" href="colectivos.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Colectivos
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--buffet t-micro" href="buffet.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Buffet
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--eventos t-micro-negrita" href="eventos.html" aria-current="page">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Eventos
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--stream t-micro" href="stream.html">
+          <!-- Ícono en línea (no máscara) para animar sus partes en vivo. Figma: pestaña Stream. -->
+          <svg class="nav__icono nav__icono--stream" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true" focusable="false">
+            <path class="centro" d="M14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12Z"/>
+            <path class="onda-1" d="M7.5 8C6.5 9 6 10.5 6 12C6 13.5 6.5 15 7.5 16"/>
+            <path class="onda-1" d="M16.5 16C17.5 15 18 13.5 18 12C18 10.5 17.5 9 16.5 8"/>
+            <path class="onda-2" d="M4.5 6C3 7.5 2 9.5 2 12C2 14.5 3 16.5 4.5 18"/>
+            <path class="onda-2" d="M19.5 18C21 16.5 22 14.5 22 12C22 9.5 21 7.5 19.5 6"/>
+          </svg>
+          <span class="nav__texto">Stream</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</body>
+</html>

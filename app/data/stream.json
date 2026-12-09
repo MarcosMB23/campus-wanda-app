@@ -1,25 +1,33 @@
 {
-  "_nota": "Modo demo: videoId de un directo público de otro canal y animación continua. En producción: modoDemo false y videoId de la sala de streaming.",
+  "_nota": "videoId de un directo público de otro canal, para el modo demo (data/config.json). En producción: videoId de la sala de streaming.",
   "enVivo": true,
-  "modoDemo": true,
   "canalUrl": "https://www.youtube.com/@i_f1xit761",
   "transmision": {
-    "titulo": "Charla de orientación vocacional",
+    "titulo": "Música chill para estudiar",
     "desde": "15:00",
-    "etiquetas": ["Charla", "Abierto a todos"],
-    "imagen": "assets/img/stream-vivo.jpg",
+    "etiquetas": ["Música", "Abierto a todos"],
+    "imagen": "assets/img/stream-vivo-720.webp",
     "videoId": "3PFJ9SETS4M"
   },
   "programacion": [
     { "id": "radio-cierre", "titulo": "Radio abierta de fin de clases", "descripcion": "Entrevistas a estudiantes y música en vivo.", "fecha": "2026-12-05", "inicio": "16:00", "fin": "18:00", "lugar": "Sala de streaming" },
-    { "id": "orientacion", "titulo": "Charla de orientación vocacional", "descripcion": "Carreras y oficios para después de la secundaria.", "fecha": "2026-12-07", "inicio": "15:00", "fin": "17:00", "lugar": "Sala de streaming" },
+    { "id": "musica-chill", "titulo": "Música chill para estudiar", "descripcion": "Música tranquila para acompañar la tarde de estudio.", "fecha": "2026-12-07", "inicio": "15:00", "fin": "17:00", "lugar": "Sala de streaming" },
     { "id": "taller-radio", "titulo": "Taller de radio en vivo", "descripcion": "Abierto a todos los estudiantes.", "fecha": "2026-12-12", "inicio": "16:00", "fin": "18:00", "lugar": "Sala de streaming" },
     { "id": "musica", "titulo": "Música en vivo", "descripcion": "Bandas de estudiantes de Wanda.", "fecha": "2026-12-15", "inicio": "17:30", "lugar": "Sala de streaming" },
     { "id": "egresados", "titulo": "Charla con egresados", "descripcion": "Experiencias en la universidad.", "fecha": "2026-12-17", "inicio": "18:00", "fin": "19:30", "lugar": "Sala de streaming" }
   ],
   "destacados": [
-    { "id": "momento-gracioso", "tipo": "clip", "titulo": "El momento más gracioso del stream", "fecha": "2026-12-03", "stream": "Taller de radio en vivo", "descripcion": "Se cortó el audio en pleno vivo y la charla siguió a puro gesto. Lo mejor de la tarde en menos de un minuto.", "youtubeId": null },
-    { "id": "final-ping-pong", "tipo": "imagen", "titulo": "La final de ping-pong", "fecha": "2026-12-04", "imagen": "assets/img/destacado-ping-pong.jpg", "alt": "Dos personas jugando al ping-pong al aire libre" },
-    { "id": "mejor-torneo", "tipo": "clip", "titulo": "Lo mejor del torneo", "fecha": "2026-11-28", "stream": "Torneo de juegos de mesa", "descripcion": "Las jugadas más festejadas de la tarde.", "youtubeId": null }
+    { "id": "freestyle-radio", "tipo": "clip", "proporcion": "9/16", "titulo": "Freestyle en la radio abierta", "fecha": "2026-12-05", "stream": "Radio abierta de fin de clases", "descripcion": "Dos estudiantes improvisaron rimas sobre el último día de clases y el estudio no paró de aplaudir.", "imagen": "assets/img/freestyle-radio-720.webp", "alt": "Estudiante con auriculares rapeando frente a un micrófono en la sala de streaming, con el cartel ON AIR encendido", "youtubeId": null },
+    { "id": "estudio-lleno", "tipo": "imagen", "proporcion": "4/5", "titulo": "El estudio lleno en la radio de fin de clases", "fecha": "2026-12-05", "imagen": "assets/img/radio-llena-720.webp", "alt": "La sala de streaming llena de estudiantes festejando con los brazos en alto" },
+    { "id": "final-ping-pong", "tipo": "imagen", "proporcion": "1/1", "titulo": "La final de ping-pong", "fecha": "2026-12-04", "imagen": "assets/img/ping-pong-656.webp", "alt": "Dos personas jugando al ping-pong al aire libre" },
+    { "id": "momento-gracioso", "tipo": "clip", "proporcion": "9/16", "titulo": "El momento más gracioso del stream", "fecha": "2026-12-03", "stream": "Taller de radio en vivo", "descripcion": "Se cortó el audio en pleno vivo y la charla siguió a puro gesto. Lo mejor de la tarde en menos de un minuto.", "imagen": "assets/img/stream-gracioso-720.webp", "alt": "Tres estudiantes con auriculares muertos de risa frente a los micrófonos de la sala de streaming", "youtubeId": null },
+    { "id": "programa-radio", "tipo": "clip", "proporcion": "9/16", "titulo": "Cómo se arma un programa de radio", "fecha": "2026-12-02", "stream": "Taller de radio para estudiantes", "descripcion": "Guion, cortina y tiempos: el paso a paso que mostró el taller antes de salir al aire.", "imagen": "assets/img/programa-radio-720.webp", "alt": "Estudiantes armando el guion de un programa de radio con papeles y notas sobre la mesa", "youtubeId": null },
+    { "id": "ajedrez-gigante", "tipo": "imagen", "proporcion": "16/9", "titulo": "Ajedrez gigante en el patio", "fecha": "2026-11-30", "imagen": "assets/img/ajedrez-patio-720.webp", "alt": "Ajedrez gigante en el patio del campus, con estudiantes moviendo las piezas" },
+    { "id": "mejor-torneo", "tipo": "clip", "proporcion": "9/16", "titulo": "Lo mejor del torneo", "fecha": "2026-11-28", "stream": "Torneo de juegos de mesa", "descripcion": "Las jugadas más festejadas de la tarde.", "imagen": "assets/img/momento-torneo-720.webp", "alt": "Estudiante levantando un trofeo entre papelitos dorados en la sala de streaming", "youtubeId": null },
+    { "id": "banda-instituto", "tipo": "clip", "proporcion": "9/16", "titulo": "La banda del Instituto tocó en vivo", "fecha": "2026-11-26", "stream": "Música en vivo desde el campus", "descripcion": "Tres temas propios de la banda del Instituto Nuestra Señora del Iguazú, grabados en la sala de streaming.", "imagen": "assets/img/banda-instituto-720.webp", "alt": "Banda de estudiantes tocando guitarra y teclado en vivo en la sala de streaming", "youtubeId": null },
+    { "id": "mural-campus", "tipo": "imagen", "proporcion": "3/4", "titulo": "El mural del campus, terminado", "fecha": "2026-11-24", "imagen": "assets/img/mural-terminado-720.webp", "alt": "Grupo de estudiantes posando frente al mural colorido terminado en una pared del campus" },
+    { "id": "ingreso-universidad", "tipo": "clip", "proporcion": "9/16", "titulo": "Consejos para el ingreso a la universidad", "fecha": "2026-11-20", "stream": "Charla con egresados", "descripcion": "Egresados de la EPET N° 48 contaron cómo se prepararon para el primer año de la facultad.", "youtubeId": null },
+    { "id": "truco-final", "tipo": "clip", "proporcion": "9/16", "titulo": "La mano que definió el torneo de truco", "fecha": "2026-11-17", "stream": "Torneo de truco", "descripcion": "Un envido a último momento dio vuelta la final. Mirá la jugada completa.", "youtubeId": null },
+    { "id": "primer-ensayo", "tipo": "clip", "proporcion": "9/16", "titulo": "Primer ensayo en la sala de streaming", "fecha": "2026-11-13", "stream": "Prueba de la sala de streaming", "descripcion": "Cámaras, luces y micrófonos: así fue la primera prueba antes de inaugurar la sala.", "youtubeId": null }
   ]
 }

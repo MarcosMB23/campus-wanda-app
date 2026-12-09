@@ -1,0 +1,172 @@
+/* Inscripción a eventos: formulario y confirmación. Frames de Figma: "UI · 04 Eventos ·
+   Inscripción", "Teléfono repetido" y "Inscripción confirmada". Se carga junto con eventos.css
+   (botones, miniatura, volver). */
+
+.inscripcion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.inscripcion__encabezado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* El botón volver, fuera de la foto: en la fila del título. */
+.volver--plano {
+  position: static;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--sombra) 10%, transparent);
+}
+
+/* ---------- Resumen del evento ---------- */
+
+.resumen-evento {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border-radius: 20px;
+}
+
+.resumen-evento .miniatura {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+}
+
+.resumen-evento__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.resumen-evento__dato {
+  color: var(--texto-secundario);
+}
+
+.resumen-evento__cupo {
+  color: var(--celeste-700); /* 5,3:1 sobre blanco */
+}
+
+/* ---------- Formulario ---------- */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formulario__campos {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 19px 16px;
+  border-radius: 24px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo__etiqueta {
+  color: var(--texto-principal);
+}
+
+/* 16 px de letra (t-campo, evita el zoom de iOS) y 48 px de alto. */
+.campo__control {
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  border: 1px solid var(--azul-500); /* 3,9:1: el borde de un campo necesita 3:1 (WCAG 1.4.11) */
+  border-radius: 14px;
+  background: var(--superficie-tarjeta);
+  color: var(--texto-principal);
+}
+
+/* Borde de 2 px: el relleno baja 1 px para que el texto no se mueva. */
+.campo__control[aria-invalid="true"] {
+  padding: 0 14px;
+  border: 2px solid var(--rojo-accesible);
+}
+
+.campo__ayuda {
+  color: var(--texto-secundario);
+}
+
+.campo__error {
+  color: var(--rojo-accesible); /* 4,67:1 sobre blanco */
+}
+
+/* Casilla: 24 px; la etiqueta completa también la marca. */
+.casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.casilla__control {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accion-primaria);
+  cursor: pointer;
+}
+
+.casilla__control[aria-invalid="true"] {
+  outline: 2px solid var(--rojo-accesible);
+  outline-offset: 2px;
+}
+
+.casilla__texto {
+  color: var(--texto-principal);
+  cursor: pointer;
+}
+
+/* ---------- Avisos y confirmación ---------- */
+
+.aviso {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 19px 16px;
+  border-radius: 24px;
+  color: var(--texto-principal);
+}
+
+.confirmacion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 20px 23px;
+  border-radius: 24px;
+  color: var(--texto-principal);
+  text-align: center;
+}
+
+.confirmacion__icono {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--celeste-100);
+}
+
+.confirmacion__check {
+  --icono: url("../assets/icons/check.svg");
+  --color-icono: var(--celeste-700);
+  width: 28px;
+  height: 28px;
+}
+
+.confirmacion h1:focus {
+  outline: none; /* recibe el foco por código al aparecer, no por teclado */
+}

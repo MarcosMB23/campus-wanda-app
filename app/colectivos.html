@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colectivos · Campus Estudiantil Wanda</title>
+  <!-- Script clásico, sin defer ni module: registra pagereveal antes del primer dibujado. -->
+  <script src="js/transiciones.js"></script>
+  <link rel="stylesheet" href="https://use.typekit.net/mun5wrn.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/transiciones.css">
+  <link rel="stylesheet" href="css/tipografia.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/colectivos.css">
+  <script type="module" src="js/colectivos.js"></script>
+  <script type="module" src="js/en-vivo.js"></script>
+</head>
+<body class="pagina-colectivos">
+  <div class="fondo" aria-hidden="true"></div>
+  <header>
+    <img
+      src="assets/logo@2x.png"
+      srcset="assets/logo@2x.png 2x, assets/logo@3x.png 3x"
+      width="100"
+      height="28"
+      alt="Campus Estudiantil">
+  </header>
+
+  <main>
+    <div class="titulo-pagina">
+      <h1 class="t-titulo-pantalla">Colectivos</h1>
+      <p class="titulo-pagina__bajada t-detalle">Horarios en la parada frente al campus</p>
+    </div>
+
+    <!-- Una tarjeta por línea, en orden fijo (js/colectivos.js). -->
+    <div class="lineas"></div>
+  </main>
+
+  <!-- Acordeón: toda la cabecera es el botón; la flecha es decorativa. -->
+  <template id="plantilla-linea">
+    <section class="linea tarjeta">
+      <h2 class="linea__titulo">
+        <button class="linea__cabecera" type="button" aria-expanded="false">
+          <span class="linea__fila">
+            <span class="linea__icono" aria-hidden="true"><span class="linea__glifo icono-mascara"></span></span>
+            <span class="linea__nombres">
+              <span class="linea__nombre t-titulo-tarjeta" data-campo="nombre"></span>
+              <span class="linea__destino t-meta" data-campo="destino"></span>
+            </span>
+            <span class="linea__boton" aria-hidden="true"><span class="linea__flecha icono-mascara"></span></span>
+          </span>
+          <span class="linea__proximo">
+            <span class="linea__dato">
+              <span class="linea__rotulo t-detalle" data-campo="rotulo"></span>
+              <span class="linea__hora t-display" data-campo="hora"></span>
+            </span>
+            <span class="pildora t-etiqueta" data-campo="falta"></span>
+          </span>
+          <span class="linea__aviso t-detalle" data-campo="aviso"></span>
+        </button>
+      </h2>
+      <div class="linea__desplegable">
+        <div class="linea__interior">
+          <p class="linea__subtitulo t-detalle" data-campo="subtitulo"></p>
+          <ul class="linea__horarios"></ul>
+          <p class="linea__vacio t-detalle" data-campo="vacio"></p>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="plantilla-horario">
+    <li class="horario">
+      <span class="t-titulo-tarjeta" data-campo="hora"></span>
+      <span class="horario__falta t-meta" data-campo="falta"></span>
+    </li>
+  </template>
+
+  <nav class="nav" aria-label="Principal">
+    <ul class="nav__lista">
+      <li>
+        <a class="nav__pestana nav__pestana--inicio t-micro" href="index.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Inicio
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--colectivos t-micro-negrita" href="colectivos.html" aria-current="page">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Colectivos
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--buffet t-micro" href="buffet.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Buffet
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--eventos t-micro" href="eventos.html">
+          <span class="nav__icono icono-mascara" aria-hidden="true"></span>
+          Eventos
+        </a>
+      </li>
+      <li>
+        <a class="nav__pestana nav__pestana--stream t-micro" href="stream.html">
+          <!-- Ícono en línea (no máscara) para animar sus partes en vivo. Figma: pestaña Stream. -->
+          <svg class="nav__icono nav__icono--stream" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true" focusable="false">
+            <path class="centro" d="M14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12Z"/>
+            <path class="onda-1" d="M7.5 8C6.5 9 6 10.5 6 12C6 13.5 6.5 15 7.5 16"/>
+            <path class="onda-1" d="M16.5 16C17.5 15 18 13.5 18 12C18 10.5 17.5 9 16.5 8"/>
+            <path class="onda-2" d="M4.5 6C3 7.5 2 9.5 2 12C2 14.5 3 16.5 4.5 18"/>
+            <path class="onda-2" d="M19.5 18C21 16.5 22 14.5 22 12C22 9.5 21 7.5 19.5 6"/>
+          </svg>
+          <span class="nav__texto">Stream</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</body>
+</html>

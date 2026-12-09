@@ -62,7 +62,8 @@ body::after {
 }
 
 /* Color de cada sección en la pestaña activa. */
-.nav__pestana--inicio {
+.nav__pestana--inicio,
+.nav__pestana--colectivos {
   --color-seccion: var(--azul-900);
 }
 
@@ -125,7 +126,7 @@ body::after {
 }
 
 /* Con prefers-reduced-motion: reduce no hay animación: queda el estado fijo en rojo.
-   Modo demo (data-demo="true", desde stream.json) y pruebas (?animar=siempre): sin límite y
+   Modo demo (data-demo="true", desde data/config.json) y pruebas (?animar=siempre): sin límite y
    sin tener en cuenta reduced-motion. */
 .nav[data-en-vivo="true"]:is([data-demo="true"], [data-animar="siempre"]) .nav__icono--stream > * {
   animation: vivo-pulso var(--vivo-ciclo) ease-in-out var(--vivo-retraso) infinite backwards;

@@ -3,12 +3,12 @@
 
 import { ahora, formatoFechaCorta, formatoHora } from './reloj.js';
 import { crearDialogo } from './dialogo.js';
+import { enlaceWhatsapp, formatoPrecio } from './pedido-texto.js';
+
+export { formatoPrecio }; // buffet.js lo importa desde acá
 
 const CLAVE = 'pedido-buffet';
 export const MAXIMO = 10;
-
-// "$1.200": símbolo pegado y punto de miles.
-export const formatoPrecio = (precio) => `$${String(precio).replace(/\B(?=(\d{3})+$)/g, '.')}`;
 
 function leerGuardado() {
   try {
@@ -53,9 +53,9 @@ export function crearPedido({ productos, whatsapp, alCambiar }) {
   const dialogo = crearDialogo(ticket, { focoSiNoHayOrigen: () => seccion });
 
   const cantidad = (id) => cantidades[id] ?? 0;
-  const lineas = () => productos
-    .filter((p) => cantidad(p.id))
-    .map((p) => ({ texto: `${cantidad(p.id)} × ${p.nombre}`, precio: cantidad(p.id) * p.precio }));
+  // Productos pedidos, en el orden de la carta.
+  const items = () => productos.filter((p) => cantidad(p.id)).map((producto) => ({ cantidad: cantidad(producto.id), producto }));
+  const lineas = () => items().map(({ cantidad: n, producto }) => ({ texto: `${n} × ${producto.nombre}`, precio: n * producto.precio }));
   const total = () => formatoPrecio(lineas().reduce((suma, linea) => suma + linea.precio, 0));
 
   // ---------- Barra ----------
@@ -99,12 +99,7 @@ export function crearPedido({ productos, whatsapp, alCambiar }) {
     ticket.querySelector('[data-campo="total"]').textContent = total();
     ticket.querySelector('.ticket__filas').replaceChildren(...lineas().map(crearFila));
 
-    const mensaje = [
-      'Hola, quiero hacer este pedido en el Buffet del Campus:',
-      ...lineas().map(({ texto, precio }) => `- ${texto}: ${formatoPrecio(precio)}`),
-      `Total: ${total()}`,
-    ].join('\n');
-    ticket.querySelector('a').href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje)}`;
+    ticket.querySelector('a').href = enlaceWhatsapp(whatsapp, items());
     dialogo.abrir(pedir);
   }
 
