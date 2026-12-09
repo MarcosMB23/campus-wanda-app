@@ -1,118 +1,204 @@
-/* Tarjeta de estado del campus. Frame de Figma: "Tarjeta Campus (hero)".
-   Estados con data-estado: "abierto", "especial" y "cerrado". */
+/* Tarjeta de estado del campus (Inicio). Frames de Figma: "Tarjeta Campus · Abierto / Cerrado /
+   Horario especial" y sus versiones desplegadas. data-abierto: "true" o "false".
+   El movimiento (llenado, latido y despliegue) solo con .estado--con-movimiento, que pone
+   js/estado.js: sin prefers-reduced-motion, o con modo demo o ?animar=siempre. */
 
 .estado {
-  display: grid;
-  /* Punto · palabra · línea del día. La palabra ocupa 60 px como mínimo
-     para que la línea empiece a 95 px del borde, como en Figma. */
-  grid-template-columns: 10px minmax(60px, auto) 1fr;
-  align-items: center;
-  min-height: 55px;
-  padding: 8px 24px 8px 9px;
-  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 24px;
 }
 
-/* Punto de estado */
+/* ---------- Cabecera ---------- */
+
+/* 32 px de alto en el diseño; el relleno y el margen negativo llevan el área táctil a 44 px
+   sin mover nada. */
+.estado__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-block: -6px;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--texto-principal);
+  text-align: left;
+  cursor: pointer;
+}
 
 .estado__punto {
+  flex-shrink: 0;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--estado-abierto);
 }
 
-.estado[data-estado="cerrado"] .estado__punto {
-  background: var(--desactivado-icono);
+.estado[data-abierto="false"] .estado__punto {
+  background: var(--azul-500);
 }
 
-/* Palabra de estado */
-
-.estado__palabra {
-  margin-inline: 7px 8px;
-  color: var(--texto-principal);
+.estado__especial {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--celeste-100);
+  color: var(--celeste-700); /* 4,8:1 sobre celeste 100 */
 }
 
-/* Línea del día: barra de avance + horarios */
+.estado__boton {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  border-radius: 16px;
+  background: var(--azul-050);
+}
 
-.estado__linea {
+/* flecha.svg apunta a la derecha: abajo plegada, arriba desplegada (giro de 180°). */
+.estado__flecha {
+  --icono: url("../assets/icons/flecha.svg");
+  --color-icono: var(--icono-principal);
+  width: 20px;
+  height: 20px;
+  transform: rotate(90deg);
+}
+
+.estado[data-desplegada] .estado__flecha {
+  transform: rotate(-90deg);
+}
+
+/* ---------- Barras: una cada 30 min del horario normal del día ----------
+   Contraste: las barras "futuro" (--celeste-100) casi no se distinguen del blanco (1,1:1) y
+   está bien así. Funcionan como fondo: lo transcurrido lo marcan las "pasado" (--celeste-600,
+   unos 3,4:1 sobre blanco), y la información también está en texto (resumen para lectores de
+   pantalla y filas del detalle). No subirles el contraste. */
+
+.estado__barras {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
+  align-items: flex-end;
+  gap: 3px;
+  height: 32px;
 }
 
 .estado__barra {
-  height: 6px;
+  flex: 1;
+  height: 26px;
   border-radius: 3px;
-  background: var(--borde-suave);
-  overflow: hidden;
+  background: var(--celeste-100);
+  transform-origin: bottom;
 }
 
-.estado__avance {
-  width: calc(var(--avance, 0) * 100%);
-  height: 100%;
-  border-radius: 3px;
-  background: var(--acento-principal);
-}
+.estado__barra[data-barra="pasado"]  { background: var(--celeste-600); }
+.estado__barra[data-barra="actual"]  { background: var(--celeste-700); height: 32px; }
+.estado__barra[data-barra="futuro"]  { background: var(--celeste-100); }
+.estado__barra[data-barra="fuera"]   { background: color-mix(in srgb, var(--azul-100) 60%, transparent); }
+.estado__barra[data-barra="cerrado"] { background: var(--azul-100); }
 
-.estado[data-estado="cerrado"] .estado__avance {
-  display: none;
-}
-
-/* Fila de horarios (docs/sistema-tipografico.md, "Filas de dos textos"): una sola línea,
-   un texto a cada extremo, nunca se apila. Hay una versión larga y una corta; la corta
-   se muestra solo cuando la larga no entra en el ancho de la fila (container query). */
-
-.estado__horas {
-  container: horas / inline-size;
-}
-
-.estado__fila {
+.estado__extremos {
+  display: flex;
   justify-content: space-between;
-  column-gap: 8px;
-  white-space: nowrap;
-}
-
-.estado__fila--larga { display: var(--mostrar-larga, flex); }
-.estado__fila--corta { display: var(--mostrar-corta, none); }
-
-/* Ancho que necesita la versión larga de cada estado, en el peor caso medido con Inter 12
-   (hora "14:00" o "20:00", día abreviado más ancho: "dom"), más 1 px. En em de la fila
-   (12 px), así escala con el tamaño de letra del usuario. "-dia": reabre otro día que no
-   es mañana ("Abre mié 8:00"). Abierto y "Abre hoy" no tienen versión corta. */
-
-@container horas (width < 15.8em) {  /* 189 px: "Cerró 20:00 · Abre mañana 14:00" */
-  [data-fila="tras-cierre"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
-}
-
-@container horas (width < 14.1em) {  /* 169 px: "Cerró 20:00 · Abre dom 14:00" */
-  [data-fila="tras-cierre-dia"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
-}
-
-@container horas (width < 15.9em) {  /* 191 px: "Hoy cerrado · Abre mañana 14:00" */
-  [data-fila="sin-horario"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
-}
-
-@container horas (width < 14.25em) { /* 171 px: "Hoy cerrado · Abre dom 14:00" */
-  [data-fila="sin-horario-dia"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
-}
-
-@container horas (width < 13.55em) { /* 163 px: "Feriado · Abre mañana 14:00" */
-  [data-fila="feriado"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
-}
-
-@container horas (width < 11.9em) {  /* 143 px: "Feriado · Abre dom 14:00" */
-  [data-fila="feriado-dia"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
-}
-
-@container horas (width < 14.2em) {  /* 170 px: "Especial · 14:00 · Cierra 20:00" */
-  [data-fila="especial"] > * { --mostrar-larga: none; --mostrar-corta: flex; }
-}
-
-.estado__hora-inicio {
   color: var(--texto-secundario);
 }
 
-.estado__hora-fin {
+/* ---------- Detalle desplegable ---------- */
+
+/* 0fr → 1fr anima el alto real. Plegado, visibility lo saca de los lectores de pantalla. */
+.estado__desplegable {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: -12px; /* plegado no suma el espacio entre filas de la tarjeta */
+  visibility: hidden;
+  opacity: 0;
+}
+
+.estado[data-desplegada] .estado__desplegable {
+  grid-template-rows: 1fr;
+  margin-top: 0;
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Sin relleno ni borde: así plegado mide 0. */
+.estado__interior {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.estado__detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 13px;
+  border-top: 1px solid var(--borde-suave);
+}
+
+/* Fila de dos textos: rótulo a la izquierda y valor a la derecha, en una sola línea. */
+.estado__fila {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.estado__fila dt {
+  color: var(--texto-secundario);
+}
+
+.estado__fila dd {
+  margin: 0;
   color: var(--texto-principal);
+}
+
+/* ---------- Movimiento ---------- */
+
+/* Llenado al cargar: las barras pasado y la actual toman su color en secuencia
+   (--orden lo pone js/estado.js). */
+.estado--con-movimiento.estado--llenando .estado__barra {
+  transition: background-color 200ms ease-out, height 200ms ease-out;
+  transition-delay: calc(var(--orden, 0) * 25ms);
+}
+
+/* Latido: 3 veces al terminar el llenado, solo si está abierto. */
+.estado--con-movimiento[data-latido][data-abierto="true"] .estado__barra[data-barra="actual"] {
+  animation: estado-latido-barra 1s ease-in-out 3;
+}
+
+.estado--con-movimiento[data-latido][data-abierto="true"] .estado__punto {
+  animation: estado-latido-punto 1s ease-out 3;
+}
+
+@keyframes estado-latido-barra {
+  50% {
+    opacity: 0.45;
+    transform: scaleY(1.1);
+  }
+}
+
+@keyframes estado-latido-punto {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--estado-abierto) 50%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--estado-abierto) 0%, transparent);
+  }
+}
+
+/* Despliegue en 250 ms: alto, opacidad y giro de la flecha. */
+.estado--con-movimiento .estado__desplegable {
+  transition: grid-template-rows 250ms ease-out, margin-top 250ms ease-out, opacity 250ms ease-out, visibility 0s 250ms;
+}
+
+.estado--con-movimiento[data-desplegada] .estado__desplegable {
+  transition: grid-template-rows 250ms ease-out, margin-top 250ms ease-out, opacity 250ms ease-out, visibility 0s;
+}
+
+.estado--con-movimiento .estado__flecha {
+  transition: transform 250ms ease-out;
 }

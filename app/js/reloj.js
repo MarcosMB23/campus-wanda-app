@@ -21,6 +21,24 @@ export const aMinutos = (hhmm) => {
 export const formatoHora = (minutos) =>
   `${Math.floor(minutos / 60)}:${String(minutos % 60).padStart(2, '0')}`;
 
+// Duración: "45 min", "1 h 45 min", "2 h". Desde un día, sin minutos: "1 día", "1 día y 3 h",
+// "2 días y 3 h".
+export function formatoDuracion(minutos) {
+  if (minutos >= 24 * 60) {
+    const dias = Math.floor(minutos / (24 * 60));
+    const horas = Math.floor((minutos % (24 * 60)) / 60);
+    const texto = `${dias} ${dias === 1 ? 'día' : 'días'}`;
+    return horas ? `${texto} y ${horas} h` : texto;
+  }
+  if (minutos < 60) return `${minutos} min`;
+  const horas = Math.floor(minutos / 60);
+  const resto = minutos % 60;
+  return resto ? `${horas} h ${resto} min` : `${horas} h`;
+}
+
+// Tiempo que falta: "en 45 min", "en 1 h 45 min", "en 2 h". 0 minutos: "ahora".
+export const formatoRestante = (minutos) => (minutos <= 0 ? 'ahora' : `en ${formatoDuracion(minutos)}`);
+
 const fechaUTC = (fecha) => {
   const [a, m, d] = fecha.split('-').map(Number);
   return new Date(Date.UTC(a, m - 1, d));
@@ -68,7 +86,8 @@ export const normalizar = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '
 
 // ---------- Simulación por URL ----------
 
-const parametros = new URLSearchParams(location.search);
+// Fuera del navegador (pruebas con node --test) no hay location: sin parámetros.
+const parametros = new URLSearchParams(globalThis.location?.search ?? '');
 
 // Valor de un parámetro de prueba de la URL (?novedades=vacio, ?vivo=1…), o null.
 export const parametro = (nombre) => parametros.get(nombre);
@@ -146,4 +165,15 @@ export function cargarJSON(ruta) {
     }));
   }
   return descargas.get(ruta);
+}
+
+// Modo demo (data/config.json), para presentaciones: animaciones en cada visita y sin
+// tener en cuenta prefers-reduced-motion. Si el archivo falla, modo normal.
+export async function modoDemo() {
+  try {
+    return (await cargarJSON('data/config.json')).modoDemo === true;
+  } catch (error) {
+    console.error('No se pudo cargar la configuración:', error);
+    return false;
+  }
 }

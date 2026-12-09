@@ -2,10 +2,10 @@
 // Lee data/stream.json. Pruebas:
 //   ?vivo=1 / ?vivo=0     fuerza el estado (tiene prioridad sobre el JSON).
 //   ?animar=siempre       repite la animación sin límite e ignora prefers-reduced-motion.
-// Con "modoDemo": true en el JSON, la barra recibe data-demo="true": animación continua
+// En modo demo (data/config.json), la barra recibe data-demo="true": animación continua
 // en todas las pantallas, sin tener en cuenta prefers-reduced-motion (para presentaciones).
 
-import { cargarJSON, parametro } from './reloj.js';
+import { cargarJSON, modoDemo, parametro } from './reloj.js';
 
 // Exportada para stream.html, así la pantalla y la barra usan la misma lectura.
 export async function estaEnVivo() {
@@ -17,14 +17,6 @@ export async function estaEnVivo() {
   } catch (error) {
     console.error('No se pudo cargar el estado del stream:', error);
     return false;
-  }
-}
-
-async function modoDemo() {
-  try {
-    return (await cargarJSON('data/stream.json')).modoDemo === true;
-  } catch {
-    return false; // el error ya lo informa estaEnVivo()
   }
 }
 

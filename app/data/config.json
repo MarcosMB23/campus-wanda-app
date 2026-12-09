@@ -1,0 +1,4 @@
+{
+  "_nota": "Modo demo para presentaciones: animaciones en cada visita y sin tener en cuenta prefers-reduced-motion. En producción: false.",
+  "modoDemo": true
+}

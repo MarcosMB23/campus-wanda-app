@@ -1,0 +1,77 @@
+/* Lettering de los encabezados: SVG en línea. Se dibuja el trazo de escritura (visible) y al
+   final aparecen las letras con su forma original. Cada pantalla define en su CSS el color
+   (color) y el grosor del trazo (--lettering-grosor).
+   Estados (data-estado, los pone js/lettering.js):
+     sin estado   todavía no se decidió: letras ocultas, para que no aparezcan y desaparezcan.
+     estatico     solo las letras.
+     dibujando    trazo en 3 s, cruce de la "t" en 0,4 s y fundido de 150 ms a las letras. */
+
+.lettering__letras {
+  fill: currentColor;
+}
+
+/* Respaldo si el script no llega a correr: las letras aparecen a los 2 s. */
+.lettering:not([data-estado]) .lettering__letras {
+  animation: lettering-respaldo 0s 2s backwards;
+}
+
+@keyframes lettering-respaldo {
+  from {
+    visibility: hidden;
+  }
+}
+
+.lettering__trazo {
+  fill: none;
+  stroke: currentColor;
+  /* Grosor promedio de las letras de cada SVG (2 × área / perímetro), en unidades del viewBox.
+     Lo define cada pantalla junto con el color. */
+  stroke-width: var(--lettering-grosor);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* Con pathLength="1". 1.01 y no 1: con 1, el tramo siguiente empieza justo en el final
+     del trazado y el extremo redondeado deja un punto suelto ahí. */
+  stroke-dasharray: 1.01;
+  stroke-dashoffset: 1.01;
+}
+
+.lettering:not([data-estado="dibujando"]) .lettering__trazos {
+  display: none;
+}
+
+.lettering[data-estado="dibujando"] .lettering__trazo {
+  animation: lettering-dibujar 3s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+/* El cruce de la "t" empieza cuando termina el trazo. */
+.lettering[data-estado="dibujando"] .lettering__trazo--t {
+  animation-duration: 0.4s;
+  animation-delay: 3s;
+}
+
+/* Cuando termina el cruce de la "t" (3,4 s): las letras aparecen y los trazos se van. */
+.lettering[data-estado="dibujando"] .lettering__letras {
+  animation: lettering-fundido 150ms linear 3.4s both;
+}
+
+.lettering[data-estado="dibujando"] .lettering__trazos {
+  animation: lettering-fundido 150ms linear 3.4s both reverse;
+}
+
+@keyframes lettering-dibujar {
+  from {
+    stroke-dashoffset: 1.01;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lettering-fundido {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

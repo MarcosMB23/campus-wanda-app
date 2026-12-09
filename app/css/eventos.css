@@ -1,0 +1,536 @@
+/* Sección Eventos: principal y detalles de evento y noticia. Frames de Figma: "UI · 04 Eventos",
+   "Detalle (con cupo)", "Detalle (entrada libre)" y "Noticia". Fondo y paleta del Inicio.
+   Las fotos de esta sección van sin velo (el velo celeste es solo de las tarjetas del Inicio,
+   .novedad__velo en novedades.css). */
+
+.pagina-eventos main {
+  padding-bottom: 120px; /* espacio de la barra flotante al llegar al final */
+}
+
+/* ---------- Chips Todo / Eventos / Noticias ---------- */
+
+.filtros {
+  display: flex;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--superficie-tarjeta);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--sombra) 10%, transparent);
+  color: var(--texto-principal);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--accion-primaria);
+  color: var(--texto-sobre-oscuro);
+}
+
+/* ---------- Franja de días ---------- */
+
+.dias {
+  gap: 4px;
+  scroll-snap-type: x mandatory;
+}
+
+.dia {
+  display: flex;
+  flex: 0 0 44px;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  height: 62px;
+  padding: 8px 0 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--superficie-tarjeta);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--sombra) 10%, transparent);
+  color: var(--texto-principal);
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+.dia__nombre {
+  color: var(--texto-secundario);
+}
+
+/* Punto: el día tiene eventos. */
+.dia__punto {
+  width: 5px;
+  height: 5px;
+  margin-top: 2px;
+  border-radius: 50%;
+}
+
+.dia[data-con-eventos] .dia__punto {
+  background: var(--celeste-600);
+}
+
+/* Hoy y elegido son estados distintos.
+   Hoy (aria-current="date", dice "Hoy"): fondo blanco, borde de 2 px y número en azul 900. */
+.dia[aria-current="date"] {
+  box-shadow: inset 0 0 0 2px var(--azul-900), 0 6px 16px -6px color-mix(in srgb, var(--sombra) 10%, transparent);
+}
+
+.dia[aria-current="date"] .dia__nombre,
+.dia[aria-current="date"] .dia__numero {
+  color: var(--azul-900);
+}
+
+/* Elegido (aria-pressed="true"), también si es hoy: fondo azul 900 y texto blanco, como el chip activo. */
+.dia[aria-pressed="true"] {
+  background: var(--accion-primaria);
+  box-shadow: none;
+  color: var(--texto-sobre-oscuro);
+}
+
+.dia[aria-pressed="true"] .dia__nombre,
+.dia[aria-pressed="true"] .dia__numero {
+  color: var(--texto-sobre-oscuro);
+}
+
+.dia[aria-pressed="true"][data-con-eventos] .dia__punto {
+  background: var(--texto-sobre-oscuro);
+}
+
+@media (forced-colors: active) {
+  .chip[aria-pressed="true"],
+  .dia[aria-pressed="true"] {
+    outline: 2px solid Highlight; /* el sistema quita el fondo oscuro */
+  }
+}
+
+/* ---------- Bloques y listas ---------- */
+
+.bloque-eventos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bloque-eventos__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* "Ver todas": área táctil de 44 px de alto sin mover el diseño. */
+.ver-todas {
+  flex-shrink: 0;
+  margin-block: -13px;
+  padding: 13px 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--texto-principal);
+  cursor: pointer;
+}
+
+.lista-eventos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Día sin eventos: solo el texto y el botón para quitar el filtro (sin ilustración). */
+.vacio--dia {
+  gap: 12px;
+  padding: 15px;
+}
+
+.vacio--dia .boton {
+  border: 1px solid var(--borde-suave);
+  box-shadow: none;
+}
+
+/* ---------- Evento destacado ---------- */
+
+.destacado {
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  color: var(--texto-principal);
+  text-decoration: none;
+}
+
+.destacado__foto {
+  position: relative;
+  height: 170px;
+  background: var(--celeste-100); /* sin foto: fondo liso */
+}
+
+.destacado__foto img,
+.detalle__foto img,
+.miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.destacado__etiquetas {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 6px;
+}
+
+.destacado__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+
+.destacado__dato {
+  color: var(--texto-secundario);
+}
+
+/* ---------- Fila de evento o noticia ---------- */
+
+.fila-evento {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px 12px 12px;
+  border-radius: 24px;
+  color: var(--texto-principal);
+  text-decoration: none;
+}
+
+.fila-evento__texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fila-evento__dato {
+  color: var(--texto-secundario);
+}
+
+/* Bloque de fecha. Sin foto: celeste 100 con el texto en principal y celeste 700. Con foto:
+   número y mes en blanco sobre un velo azul 900 al 70 %, que asegura 4,5:1 con cualquier foto. */
+.bloque-fecha {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 60px;
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--celeste-100) center / cover no-repeat;
+  color: var(--texto-principal);
+}
+
+.bloque-fecha__mes {
+  color: var(--celeste-700);
+  text-transform: uppercase; /* rol Micro: el mes va en mayúsculas */
+}
+
+.bloque-fecha--foto {
+  color: var(--texto-sobre-oscuro);
+}
+
+.bloque-fecha--foto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--azul-900) 70%, transparent);
+}
+
+.bloque-fecha--foto .bloque-fecha__mes {
+  color: var(--texto-sobre-oscuro);
+}
+
+.miniatura {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--celeste-100); /* sin foto: fondo liso */
+}
+
+/* ---------- Etiquetas ---------- */
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Celeste 700 sobre celeste 100: 4,8:1. */
+.etiqueta {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--celeste-100);
+  color: var(--celeste-700);
+  white-space: nowrap;
+}
+
+/* Azul 700 sobre azul 100: 4,7:1. */
+.etiqueta--completo {
+  background: var(--azul-100);
+  color: var(--texto-secundario);
+}
+
+/* Sobre la foto del destacado. */
+.etiqueta--foto {
+  background: var(--superficie-tarjeta);
+  color: var(--texto-principal);
+}
+
+/* ---------- Cupo con personas ---------- */
+
+.cupo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.cupo__texto {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cupo__anotados {
+  color: var(--texto-secundario);
+  white-space: nowrap;
+}
+
+/* Siempre 15 personas, de borde a borde del contenido de la tarjeta, sin separación fija:
+   15 × 14 px = 210 px, entra en los 254 px de la tarjeta a 320 px de pantalla. */
+.cupo__personas {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Decorativas (aria-hidden): no llevan el contraste de íconos informativos. */
+.persona {
+  --icono: url("../assets/icons/persona.svg");
+  --color-icono: var(--celeste-100);
+  width: 14px;
+  height: 18px;
+}
+
+.persona[data-ocupada="true"] {
+  --color-icono: var(--celeste-600);
+}
+
+/* Llenado al cargar: 200 ms cada una, 25 ms de diferencia (--orden lo pone eventos-comun.js). */
+.cupo--llenando .persona {
+  transition: background-color 200ms ease-out;
+  transition-delay: calc(var(--orden, 0) * 25ms);
+}
+
+/* ---------- Detalle ---------- */
+
+.detalle__foto {
+  position: relative;
+  height: 210px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--celeste-100); /* sin foto: fondo liso */
+}
+
+.volver {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--superficie-tarjeta);
+  color: var(--icono-principal);
+  cursor: pointer;
+}
+
+/* flecha.svg apunta a la derecha. */
+.volver__flecha {
+  --icono: url("../assets/icons/flecha.svg");
+  --color-icono: var(--icono-principal);
+  width: 20px;
+  height: 20px;
+  transform: rotate(180deg);
+}
+
+.datos,
+.detalle__cupo {
+  padding: 15px 16px;
+  border-radius: 20px;
+}
+
+.datos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.datos__fila {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.datos__fila dt {
+  flex-shrink: 0;
+  color: var(--texto-secundario);
+}
+
+.datos__fila dd {
+  margin: 0;
+  text-align: right;
+}
+
+.detalle__cupo .cupo {
+  margin-top: 0;
+}
+
+/* Sobre el degradé del fondo, el texto secundario no llega a 4,5:1: va en principal. */
+.detalle__descripcion,
+.detalle__aviso,
+.detalle__publicada,
+.detalle__cuerpo,
+.detalle-error {
+  color: var(--texto-principal);
+}
+
+.detalle__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--superficie-tarjeta);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--sombra) 10%, transparent);
+  color: var(--texto-principal);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton--oscuro {
+  background: var(--accion-primaria);
+  color: var(--texto-sobre-oscuro);
+}
+
+/* ---------- Inscripción hecha (detalle) ---------- */
+
+/* Azul 700 sobre celeste 100: 5,1:1. */
+.anotado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--celeste-100);
+  color: var(--texto-principal);
+}
+
+.anotado__icono {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--celeste-700);
+}
+
+.anotado__check {
+  --icono: url("../assets/icons/check.svg");
+  --color-icono: var(--texto-sobre-oscuro);
+  width: 20px;
+  height: 20px;
+}
+
+.anotado__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.anotado__dato {
+  color: var(--texto-secundario);
+}
+
+/* "Cancelar inscripción": enlace de texto, con 44 px de alto de área táctil. */
+.cancelar {
+  align-self: center;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--texto-principal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Ventana para confirmar la cancelación. */
+.confirmar {
+  width: min(320px, 100% - 32px);
+  margin: auto;
+  padding: 24px 20px 20px;
+  border-radius: 24px;
+  color: var(--texto-principal);
+}
+
+.confirmar::backdrop {
+  background: color-mix(in srgb, var(--azul-900) 45%, transparent);
+}
+
+.confirmar__botones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.confirmar__botones .boton:not(.boton--oscuro) {
+  border: 1px solid var(--accion-primaria);
+  box-shadow: none;
+}
+
+@media (forced-colors: active) {
+  .boton {
+    border: 1px solid ButtonText;
+  }
+}

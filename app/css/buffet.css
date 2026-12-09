@@ -1,6 +1,6 @@
 /* Pantalla del Buffet. Frames de Figma: "UI · 03 Buffet" y variantes. */
 
-.pagina-buffet {
+.pagina-buffet .fondo {
   background: var(--seccion-buffet-acento);
 }
 
@@ -33,9 +33,11 @@ html:has(.pagina-buffet) {
   overflow: hidden; /* el trazo sigue de largo a los costados */
 }
 
-.encabezado-buffet__imagen img {
+.encabezado-buffet__imagen svg {
   flex-shrink: 0;
   max-width: none;
+  color: var(--buffet-rojo); /* lettering decorativo, sin texto real: el nombre lo da el h1 */
+  --lettering-grosor: 4.5; /* grosor promedio de las letras: 4,52 */
 }
 
 /* ---------- Tarjetas de resumen ---------- */

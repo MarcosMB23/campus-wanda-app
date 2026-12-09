@@ -112,13 +112,6 @@
   line-height: var(--interlineado-normal);
 }
 
-.t-meta-medio {
-  font-family: var(--fuente-texto);
-  font-size: var(--texto-meta);
-  font-weight: var(--peso-medio);
-  line-height: var(--interlineado-normal);
-}
-
 .t-enlace {
   font-family: var(--fuente-texto);
   font-size: var(--texto-enlace);

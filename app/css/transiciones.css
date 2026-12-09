@@ -1,0 +1,136 @@
+/* Transiciones entre pantallas: View Transitions entre documentos. La dirección (tipo
+   hacia-derecha o hacia-izquierda) la asigna js/transiciones.js en pagereveal.
+
+   Nombres (uno de cada uno por página):
+     entrada   el contenido (body) de la página nueva.
+     salida    el contenido de la página vieja: js/transiciones.js lo cambia en pageswap, así
+               cada uno tiene su propio grupo y la página vieja sale desde donde estaba
+               aunque tuviera scroll.
+     fondo     div.fondo, debajo del contenido.
+   El contenido no se anima como root porque la captura de root sale opaca (con el blanco
+   del lienzo) y taparía el fondo. */
+
+@view-transition {
+  navigation: auto;
+}
+
+body {
+  view-transition-name: entrada;
+}
+
+.fondo {
+  view-transition-name: fondo;
+}
+
+/* Orden: lienzo, fondo, contenido viejo, contenido nuevo. El fondo no cambia de tamaño ni de lugar. */
+::view-transition-group(root) {
+  z-index: 0;
+}
+
+::view-transition-group(fondo) {
+  z-index: 1;
+  animation: none;
+}
+
+::view-transition-group(salida) {
+  z-index: 2;
+}
+
+::view-transition-group(entrada) {
+  z-index: 3;
+}
+
+/* Con prefers-reduced-motion: reduce, fundido corto. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(salida),
+  ::view-transition-new(entrada),
+  ::view-transition-new(fondo) {
+    animation-duration: 650ms;
+    animation-timing-function: cubic-bezier(0.3, 0, 0, 1);
+    animation-fill-mode: both;
+    mix-blend-mode: normal; /* sin la suma de luz del fundido cruzado del navegador */
+  }
+
+  /* El fondo viejo queda quieto debajo hasta que termina. */
+  ::view-transition-old(fondo) {
+    animation: none;
+  }
+
+  /* hacia-derecha (también si no hay tipo): lo nuevo entra desde la derecha. */
+  ::view-transition-new(entrada) {
+    animation-name: transicion-entra-desde-derecha;
+  }
+
+  ::view-transition-old(salida) {
+    animation-name: transicion-sale-hacia-izquierda;
+  }
+
+  /* Máscara del fondo nuevo: capa de 140 % del ancho con un borde difuso del 40 % del ancho
+     (28,57 % de la capa). Se desplaza de afuera a la derecha (-250 %) a cubrir todo (100 %). */
+  ::view-transition-new(fondo) {
+    animation-name: transicion-fondo-desde-derecha;
+    mask-image: linear-gradient(to right, transparent, black 28.57%);
+    mask-size: 140% 100%;
+    mask-repeat: no-repeat;
+    mask-position: 100% 0;
+  }
+
+  /* hacia-izquierda: espejo. */
+  html:active-view-transition-type(hacia-izquierda)::view-transition-new(entrada) {
+    animation-name: transicion-entra-desde-izquierda;
+  }
+
+  html:active-view-transition-type(hacia-izquierda)::view-transition-old(salida) {
+    animation-name: transicion-sale-hacia-derecha;
+  }
+
+  html:active-view-transition-type(hacia-izquierda)::view-transition-new(fondo) {
+    animation-name: transicion-fondo-desde-izquierda;
+    mask-image: linear-gradient(to right, black 71.43%, transparent);
+    mask-position: 0% 0;
+  }
+}
+
+@keyframes transicion-entra-desde-derecha {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes transicion-entra-desde-izquierda {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes transicion-sale-hacia-izquierda {
+  to {
+    transform: translateX(-30%);
+    opacity: 0;
+  }
+}
+
+@keyframes transicion-sale-hacia-derecha {
+  to {
+    transform: translateX(30%);
+    opacity: 0;
+  }
+}
+
+@keyframes transicion-fondo-desde-derecha {
+  from {
+    mask-position: -250% 0;
+  }
+}
+
+@keyframes transicion-fondo-desde-izquierda {
+  from {
+    mask-position: 350% 0;
+  }
+}

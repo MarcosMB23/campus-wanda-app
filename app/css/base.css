@@ -14,6 +14,11 @@ html {
   min-height: 100%;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scrollbar-width: none; /* sin barra vertical; rueda, touchpad, dedo y teclado siguen funcionando */
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -66,9 +71,18 @@ body {
   color: var(--texto-principal);
 }
 
-/* Fondo del frame "UI · 01 Inicio": degradé vertical blanco → celeste 500. */
+/* Fondo de la página: elemento propio (div.fondo, primer hijo de body) para que la transición
+   entre pantallas lo anime aparte del contenido. Cubre todo el alto del documento.
+   Por defecto, el del frame "UI · 01 Inicio": degradé vertical blanco → celeste 500. */
 
 body {
+  position: relative;
+}
+
+.fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: linear-gradient(180deg, var(--base-blanco), var(--celeste-500));
 }
 

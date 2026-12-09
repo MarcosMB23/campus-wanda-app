@@ -2,7 +2,7 @@
    Sobre el fondo rosa, todo texto va en --texto-principal: --texto-secundario y el azul de
    enlace no llegan a 4,5:1. Dentro de las tarjetas blancas se usa --texto-secundario. */
 
-.pagina-stream {
+.pagina-stream .fondo {
   background: var(--seccion-stream-acento);
 }
 
@@ -33,10 +33,11 @@ html:has(.pagina-stream) {
   overflow: hidden;
 }
 
-.encabezado-stream__imagen img {
+.encabezado-stream__imagen svg {
   flex-shrink: 0;
   max-width: none;
-  height: 65px;
+  color: var(--seccion-stream-oscuro); /* lettering decorativo, sin texto real: el nombre lo da el h1 */
+  --lettering-grosor: 5.1; /* grosor promedio de las letras: 5,14 */
 }
 
 /* ---------- Pestañas internas ---------- */
@@ -446,17 +447,40 @@ html:has(.pagina-stream) {
   flex: 0 0 150px;
 }
 
+/* Grilla de tamaños variados: js/stream.js mide cada tarjeta y le asigna grid-row: span N
+   sobre filas de 8 px. La separación vertical (12 px) va dentro del span. */
 .grilla {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  align-items: start;
+  grid-auto-rows: 8px;
+  column-gap: 12px;
 }
 
-.grilla__columna {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.grilla > li {
+  align-self: start; /* la tarjeta mide su contenido, no el área de filas */
+}
+
+.grilla .destacado__miniatura {
+  height: auto; /* el alto sale del aspect-ratio (campo "proporcion") */
+}
+
+/* Títulos de hasta 2 líneas: el alto de cada tarjeta es predecible. */
+.destacado__titulo {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Imagen sin foto: fondo liso. */
+.destacado--sin-foto .destacado__miniatura,
+.visor__imagen.visor__imagen--sin-foto {
+  background-color: var(--stream-rosa-300);
+}
+
+.visor__imagen--sin-foto {
+  display: block;
 }
 
 .destacado__boton {

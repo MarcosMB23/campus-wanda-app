@@ -25,17 +25,8 @@ Inter es más angosta que Rustica: los textos chicos ocupan menos ancho y no rom
 - **Interlineado:**
   - Rustica: 130 % (120 % en 22 y 26 px).
   - Inter: 130 % (150 % en los párrafos).
-- **Filas de dos textos** (por ejemplo "Cerró 20:00 · Abre mañana 8:00"): van siempre en una sola línea, una a cada extremo. Si no entran, se acorta el texto, nunca se apila. Tienen que funcionar desde 320 px de ancho (WCAG 1.4.10).
-  - **Días abreviados** siempre, como en el resto de la app: lun, mar, mié, jue, vie, sáb, dom ("Abre mié 8:00"). "Hoy" y "mañana" se escriben completos.
-  - **Versión corta:** cuando la versión larga no entra, se saca la información que ya se ve en otra parte de la tarjeta.
-
-  | Estado | Versión larga | Versión corta |
-  |---|---|---|
-  | Abierto | Abre 8:00 · Cierra 20:00 | igual |
-  | Cerrado | Cerró 20:00 · Abre mañana 8:00 | Abre mañana 8:00 |
-  | Domingo | Hoy cerrado · Abre mañana 8:00 | Abre mañana 8:00 |
-  | Feriado | Feriado · Abre mañana 8:00 | Abre mañana 8:00 (solo si la larga no entra) |
-  | Horario especial | Especial · 14:00 · Cierra 18:00 | Abre 14:00 · Cierra 18:00 |
+- **Filas de dos textos** (rótulo a la izquierda y valor a la derecha, por ejemplo "Cierra en · 5 h 35 min" en el detalle del estado del campus o "15:45 · en 1 h 45 min" en Colectivos): van siempre en una sola línea, una a cada extremo. Si no entran, se acorta el texto, nunca se apila. Tienen que funcionar desde 320 px de ancho (WCAG 1.4.10).
+  - **Días abreviados** siempre, como en el resto de la app: lun, mar, mié, jue, vie, sáb, dom ("Mié 8:00"). "Hoy" y "mañana" se escriben completos.
 - **Espaciado entre letras:** ninguno.
 - **Mayúsculas:** solo en el rol *Micro* (mes del calendario) y en "EN VIVO".
 - **Colores de texto:** siempre con variables (sección 4).
@@ -94,18 +85,17 @@ El nombre del estilo en Figma es `Familia/Rol/Peso`, por ejemplo `Inter/Meta/Reg
 
 **Párrafo** · 14 px · Regular · 150 %
 - **Incluye:** textos de corrido de una o más oraciones, como estados vacíos, ayudas, descripciones largas y avisos.
-- **Ejemplos:** "No hay eventos próximos. Cuando haya actividades en el campus, las vas a ver acá.", "Las transmisiones que ya pasaron se ocultan solas.", la descripción de un clip y "La próxima es el sáb 17 oct a las 16:00…".
+- **Ejemplos:** "No hay eventos próximos. Cuando haya actividades en el campus, las vas a ver acá.", "No hay transmisiones programadas.", la descripción de un clip y "La próxima es el sáb 17 oct a las 16:00…".
 
 **Detalle** · 13 px · Regular / Medium · 130 %
 - **Incluye:** los rótulos que nombran a un dato y la información secundaria de una tarjeta.
-- **Regular:** rótulos, como "Próximo colectivo", "Buffet", "Menú del día", "Horario" o "Siguientes horarios".
-- **Medium:** el dato secundario debajo de un dato grande, como "Hasta las 18:00", "Mañana · Línea Esperanza", "Abre mañana 8:00" o las categorías de la carta ("Bebidas").
+- **Regular:** rótulos, como "Próximo colectivo", "Buffet", "Menú del día", "Horario", "Siguientes horarios", "Cierra en", "Horario de hoy" o "Próxima apertura".
+- **Medium:** el dato secundario debajo de un dato grande, como "Hasta las 18:00", "Mañana · Línea Esperanza", "Abre mañana 8:00" o las categorías de la carta ("Bebidas"), y los valores del detalle del estado del campus, como "8:00 a 20:00" o "Mañana 8:00".
 - **Regla:** máximo 2 líneas dentro de una tarjeta de acceso rápido. Las dos tarjetas mantienen la misma altura.
 
 **Meta** · 12 px · Regular · 130 %
 - **Incluye:** la información de contexto que acompaña a un contenido: cuándo, dónde y desde cuándo.
-- **Ejemplos:** "Mar 1 dic · 15:00", "Abre 8:00", "Cierra 20:00", "Cerró 20:00", "Abre mañana 8:00" (fila de horarios del campus), "Sáb · 16:00", "Desde las 15:00", "Precios del 10 oct", "Hacia Puerto Wanda".
-- **Medium:** solo para el texto de la derecha de la fila de horarios del campus ("Cierra 20:00", "Abre mañana 8:00").
+- **Ejemplos:** "Mar 1 dic · 15:00", "8:00" y "20:00" (inicio y fin debajo de las barras del estado del campus), "Sáb · 16:00", "Desde las 15:00", "Precios del 10 oct", "Hacia Puerto Wanda".
 
 **Párrafo chico** · 13 px · Regular · 150 %
 - **Incluye:** las descripciones dentro de tarjetas, de largo variable.
@@ -146,7 +136,7 @@ El nombre del estilo en Figma es `Familia/Rol/Peso`, por ejemplo `Inter/Meta/Reg
 | Inter/Párrafo/Regular | 14 | 400 | 1.5 | `--texto-parrafo` |
 | Inter/Detalle/Regular · Medium | 13 | 400 · 500 | 1.3 | `--texto-detalle` |
 | Inter/Párrafo chico/Regular | 13 | 400 | 1.5 | `--texto-parrafo-chico` |
-| Inter/Meta/Regular · Medium | 12 | 400 · 500 | 1.3 | `--texto-meta` |
+| Inter/Meta/Regular | 12 | 400 | 1.3 | `--texto-meta` |
 | Inter/Enlace/Regular | 14 | 400 | 1.3 | `--texto-enlace` |
 | Inter/Enlace chico/Regular | 12 | 400 | 1.3 | `--texto-enlace-chico` |
 | Inter/Campo/Regular | 16 | 400 | 1.3 | `--texto-campo` |
@@ -221,7 +211,6 @@ Primero crear los estilos de texto de la sección 3. Después aplicarlos a estos
 - Dato de la tarjeta Buffet: Extra Bold 26 → **Rustica/Display/Bold**.
 - Estado "Abierto" de la tarjeta del campus: interlineado 110 % → **Rustica/Título tarjeta/Bold** (130 %).
 - Detalle de las tarjetas de acceso ("Línea 1 → Pto. Esperanza", "Hasta las 18:00"): Medium 13 → **Inter/Detalle/Medium**. Texto: "Línea Esperanza".
-- Fila de horarios de la tarjeta del campus: "Abre 8:00" (Rustica Regular 12) → **Inter/Meta/Regular**; "Cierra 20:00" (Rustica Medium 12) → **Inter/Meta/Medium**.
 - Rótulos "Próximo colectivo" y "Buffet": Rustica Regular 13 → **Inter/Detalle/Regular**.
 - Pie de página (agregar): **Inter/Legal/Regular**.
 

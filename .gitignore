@@ -17,3 +17,6 @@ desktop.ini
 
 # Registros
 *.log
+
+# Originales de las fotos (sin optimizar): no se publican ni se suben
+originales/

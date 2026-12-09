@@ -8,6 +8,8 @@ import {
 } from './reloj.js';
 import { estaEnVivo } from './en-vivo.js';
 import { crearDialogo } from './dialogo.js';
+import { chica, fondoFoto, ponerFoto } from './imagenes.js';
+import { agendar, etiquetaAgendar } from './agendar.js';
 
 const PESTANAS = ['ahora', 'programacion', 'destacados'];
 const EN_RESUMEN = 3; // transmisiones en la lista de la pestaña Ahora
@@ -86,34 +88,6 @@ function textoProxima(programacion, momento) {
   return `La próxima es ${cuando} a las ${formatoHora(aMinutos(proxima.inicio))}`;
 }
 
-// Archivo .ics armado en el navegador. La hora de Argentina es UTC−3 todo el año.
-function descargarIcs(transmision) {
-  const utc = (fecha, minutos) => {
-    const [a, m, d] = fecha.split('-').map(Number);
-    return new Date(Date.UTC(a, m - 1, d, 3, minutos)).toISOString().replace(/[-:]|\.\d{3}/g, '');
-  };
-  const inicio = aMinutos(transmision.inicio);
-  const fin = transmision.fin ? aMinutos(transmision.fin) : inicio + 60; // sin fin: 1 hora
-  const escapar = (texto = '') => texto.replace(/[\\;,]/g, (c) => `\\${c}`).replace(/\n/g, '\\n');
-  const lineas = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Campus Estudiantil Wanda//Stream//ES', 'CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT',
-    `UID:${transmision.id}-${transmision.fecha}@campus-wanda`,
-    `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, '')}`,
-    `DTSTART:${utc(transmision.fecha, inicio)}`,
-    `DTEND:${utc(transmision.fecha, fin)}`,
-    `SUMMARY:${escapar(transmision.titulo)}`,
-    `LOCATION:${escapar(transmision.lugar)}`,
-    `DESCRIPTION:${escapar(transmision.descripcion)}`,
-    'END:VEVENT', 'END:VCALENDAR',
-  ];
-  const enlace = document.createElement('a');
-  enlace.href = URL.createObjectURL(new Blob([lineas.join('\r\n')], { type: 'text/calendar;charset=utf-8' }));
-  enlace.download = `${transmision.id}.ics`;
-  enlace.click();
-  setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
-}
-
 function llenarFecha(elemento, transmision, { esHoy, enVivo }) {
   const [dia, mes] = formatoDiaYMes(transmision.fecha).split(' ');
   const caja = elemento.querySelector('.fecha');
@@ -121,8 +95,8 @@ function llenarFecha(elemento, transmision, { esHoy, enVivo }) {
   caja.querySelector('.fecha__mes').textContent = esHoy ? '' : mes;
   caja.classList.toggle('fecha--hoy', esHoy);
   caja.classList.toggle('fecha--en-vivo', enVivo);
-  elemento.querySelector('.agendar').setAttribute('aria-label', `Agendar ${transmision.titulo}`);
-  elemento.querySelector('.agendar').addEventListener('click', () => descargarIcs(transmision));
+  elemento.querySelector('.agendar').setAttribute('aria-label', etiquetaAgendar(transmision.titulo));
+  elemento.querySelector('.agendar').addEventListener('click', () => agendar(transmision));
 }
 
 const cuando = (transmision, esHoy) => {
@@ -230,8 +204,16 @@ function abrirTransmision(transmision, canalUrl, origen) {
 function abrirDestacado(destacado, canalUrl, origen) {
   if (destacado.tipo === 'imagen') {
     const contenido = clonar('plantilla-visor-imagen');
-    contenido.querySelector('img').src = destacado.imagen;
-    contenido.querySelector('img').alt = destacado.alt ?? '';
+    const [foto, sinFoto] = contenido.querySelectorAll('.visor__imagen');
+    // Sin foto: el fondo liso con la misma proporción, como en la grilla.
+    if (destacado.imagen) {
+      ponerFoto(foto, destacado.imagen, { sizes: 'min(100vw - 32px, 448px)', alt: destacado.alt ?? '' });
+      foto.style.aspectRatio = destacado.proporcion;
+      sinFoto.remove();
+    } else {
+      sinFoto.style.aspectRatio = destacado.proporcion;
+      foto.remove();
+    }
     campo(contenido, 'titulo').textContent = destacado.titulo;
     campo(contenido, 'fecha').textContent = delStream(destacado.fecha);
     abrirVisor(contenido, origen);
@@ -253,12 +235,18 @@ function abrirDestacado(destacado, canalUrl, origen) {
 
 // ---------- Destacados ----------
 
-function crearDestacado(destacado, { alto, conFecha, canalUrl }) {
+// alto: alto fijo de la miniatura (carrusel). Sin alto, la miniatura usa la proporción del
+// destacado (grilla): así su alto se conoce antes de que cargue la imagen.
+function crearDestacado(destacado, { alto = null, conFecha, canalUrl }) {
   const tarjeta = clonar('plantilla-destacado');
   tarjeta.classList.add(`destacado--${destacado.tipo}`);
   const miniatura = tarjeta.querySelector('.destacado__miniatura');
-  miniatura.style.setProperty('--alto', `${alto}px`);
-  if (destacado.tipo === 'imagen') miniatura.style.backgroundImage = `url("${destacado.imagen}")`;
+  if (alto) miniatura.style.setProperty('--alto', `${alto}px`);
+  else miniatura.style.aspectRatio = destacado.proporcion;
+  // Con foto (imagen o miniatura del clip), la foto; sin foto, el fondo liso (imagen) o el
+  // degradé (clip) de stream.css.
+  if (destacado.imagen) miniatura.style.backgroundImage = fondoFoto(destacado.imagen);
+  else if (destacado.tipo === 'imagen') tarjeta.classList.add('destacado--sin-foto');
   campo(tarjeta, 'tipo').textContent = destacado.tipo === 'clip' ? 'Clip' : 'Imagen';
   campo(tarjeta, 'titulo').textContent = destacado.titulo;
   campo(tarjeta, 'fecha').textContent = conFecha ? delStream(destacado.fecha) : '';
@@ -268,21 +256,41 @@ function crearDestacado(destacado, { alto, conFecha, canalUrl }) {
   return tarjeta;
 }
 
+// Grilla de tamaños variados: filas de 8 px (grid-auto-rows en stream.css) y cada tarjeta
+// ocupa las que necesita según lo que mide. Sin grid-auto-flow: dense, para que el orden que
+// se ve sea el del HTML y el de Tab (pueden quedar huecos chicos).
+const FILA = 8;
+const SEPARACION = 12; // espacio vertical entre tarjetas, igual al de las columnas
+
+function acomodar(tarjeta) {
+  const alto = tarjeta.getBoundingClientRect().height;
+  if (alto > 0) tarjeta.style.gridRow = `span ${Math.ceil((alto + SEPARACION) / FILA)}`;
+}
+
+// Se recalcula al cambiar el ancho (y al mostrarse la pestaña) y cuando carga cada foto.
+const medidor = new ResizeObserver((entradas) => entradas.forEach((entrada) => acomodar(entrada.target)));
+
 function mostrarDestacados(stream) {
-  const { destacados, canalUrl } = stream;
+  const { canalUrl } = stream;
+  // De más nuevo a más viejo; a igual fecha, el orden del JSON.
+  const destacados = [...stream.destacados].sort((a, b) => b.fecha.localeCompare(a.fecha));
+
   // Carrusel de la pestaña Ahora: título y fecha.
   document.querySelector('[data-lista="carrusel"]').replaceChildren(...destacados.map((d) =>
     crearDestacado(d, { alto: d.tipo === 'clip' ? 220 : 150, conFecha: true, canalUrl })));
 
-  // Grilla de dos columnas, como en Figma: el primero alto y el resto bajos; cada uno va
-  // a la columna más corta.
-  const columnas = ['columna-a', 'columna-b'].map((nombre) => ({ lista: document.querySelector(`[data-lista="${nombre}"]`), alto: 0 }));
-  destacados.forEach((d, i) => {
-    const alto = i === 0 ? 280 : 158;
-    const columna = columnas[0].alto <= columnas[1].alto ? columnas[0] : columnas[1];
-    columna.lista.append(crearDestacado(d, { alto, conFecha: false, canalUrl }));
-    columna.alto += alto;
+  const tarjetas = destacados.map((d) => {
+    const tarjeta = crearDestacado(d, { conFecha: false, canalUrl });
+    medidor.observe(tarjeta);
+    if (d.imagen) {
+      // Misma versión que elige el fondo (image-set): la chica en 1x, la grande en 2x o más.
+      const foto = new Image();
+      foto.addEventListener('load', () => acomodar(tarjeta), { once: true });
+      foto.src = devicePixelRatio > 1 ? d.imagen : (chica(d.imagen) ?? d.imagen);
+    }
+    return tarjeta;
   });
+  document.querySelector('[data-lista="grilla"]').replaceChildren(...tarjetas);
 }
 
 // ---------- Ahora: tarjeta de la transmisión ----------
@@ -295,7 +303,7 @@ function mostrarAhora(stream, enVivo) {
 
   const { transmision } = stream;
   const tarjeta = document.querySelector('.vivo');
-  tarjeta.querySelector('.vivo__foto').src = transmision.imagen;
+  ponerFoto(tarjeta.querySelector('.vivo__foto'), transmision.imagen, { sizes: 'min(100vw - 32px, 448px)' });
   llenarTransmision(tarjeta, transmision);
   // "Ver en vivo" abre siempre la ventana, haya o no videoId.
   const boton = tarjeta.querySelector('.vivo__ver');
