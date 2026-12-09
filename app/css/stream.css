@@ -692,3 +692,18 @@ html:has(.pagina-stream) {
   height: 100%;
   border: 0;
 }
+
+/* Miniatura del Short (clips): ocupa el contenedor de la imagen, sin cambiar su tamaño. */
+.miniatura-short {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* El botón de reproducir queda sobre la miniatura. */
+.destacado__play {
+  position: relative;
+}

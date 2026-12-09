@@ -166,6 +166,26 @@ function crearReproductor(src, titulo) {
 
 const embed = (id) => `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
 
+// ---------- Shorts: enlace y miniatura a partir del ID ----------
+// El ID va siempre con encodeURIComponent y solo en URLs (nunca en selectores), así un ID que
+// empieza con guion (-kJ7yWoRM0g) no rompe nada.
+
+const enlaceShort = (id) => `https://www.youtube.com/shorts/${encodeURIComponent(id)}`;
+
+// Miniatura vertical (hq2.jpg); si no carga, la estándar (hqdefault.jpg). object-fit: cover
+// en stream.css. alt: el título del clip (en la tarjeta y en el clip abierto).
+function crearMiniaturaShort(id, alt) {
+  const img = document.createElement('img');
+  img.className = 'miniatura-short';
+  img.alt = alt;
+  img.decoding = 'async';
+  img.addEventListener('error', () => {
+    img.src = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+  }, { once: true });
+  img.src = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hq2.jpg`;
+  return img;
+}
+
 function abrirVisor(contenido, origen) {
   cuerpoVisor.replaceChildren(contenido);
   dialogo.abrir(origen);
@@ -222,14 +242,13 @@ function abrirDestacado(destacado, canalUrl, origen) {
   // Clip: misma regla que la transmisión cuando no hay youtubeId.
   const contenido = clonar('plantilla-visor-clip');
   campo(contenido, 'titulo').textContent = destacado.titulo;
-  campo(contenido, 'origen').textContent = `Del stream: ${destacado.stream} · ${formatoDiaYMes(destacado.fecha)}`;
+  campo(contenido, 'origen').textContent = `Canal: ${destacado.canal} · ${formatoDiaYMes(destacado.fecha)}`;
   campo(contenido, 'descripcion').textContent = destacado.descripcion ?? '';
+  // La miniatura del Short en el lugar de la imagen; el video se ve en YouTube.
   campo(contenido, 'reproductor').append(destacado.youtubeId
-    ? crearReproductor(embed(destacado.youtubeId), `Clip: ${destacado.titulo}`)
+    ? crearMiniaturaShort(destacado.youtubeId, destacado.titulo)
     : avisoSinVideo('El clip se ve en el canal de YouTube.'));
-  campo(contenido, 'youtube').href = destacado.youtubeId
-    ? `https://www.youtube.com/shorts/${encodeURIComponent(destacado.youtubeId)}`
-    : canalUrl;
+  campo(contenido, 'youtube').href = destacado.youtubeId ? enlaceShort(destacado.youtubeId) : canalUrl;
   abrirVisor(contenido, origen);
 }
 
@@ -245,7 +264,9 @@ function crearDestacado(destacado, { alto = null, conFecha, canalUrl }) {
   else miniatura.style.aspectRatio = destacado.proporcion;
   // Con foto (imagen o miniatura del clip), la foto; sin foto, el fondo liso (imagen) o el
   // degradé (clip) de stream.css.
-  if (destacado.imagen) miniatura.style.backgroundImage = fondoFoto(destacado.imagen);
+  if (destacado.tipo === 'clip' && destacado.youtubeId) {
+    miniatura.prepend(crearMiniaturaShort(destacado.youtubeId, destacado.titulo));
+  } else if (destacado.imagen) miniatura.style.backgroundImage = fondoFoto(destacado.imagen);
   else if (destacado.tipo === 'imagen') tarjeta.classList.add('destacado--sin-foto');
   campo(tarjeta, 'tipo').textContent = destacado.tipo === 'clip' ? 'Clip' : 'Imagen';
   campo(tarjeta, 'titulo').textContent = destacado.titulo;
