@@ -4,7 +4,7 @@
 // - Sirve ../app con un servidor estático local (no modifica nada de app/).
 // - La única diferencia con la app: data/config.json se responde con modoDemo false, para que
 //   las animaciones queden en su estado final y no se capturen a mitad de camino.
-// - Celular de 360 × 800 px con escala 3 (las imágenes salen de 1080 × 2400).
+// - Celular de 360 × 672 px con escala 3 (con las barras de estado y del navegador del video, da la proporción 0,467 de la pantalla de los mockups; las imágenes salen de 1080 × 2016).
 // - Estado fijo con los parámetros de reloj.js: miércoles 9 de diciembre de 2026 a las 12:30;
 //   el Stream, el lunes 7 a las 15:30 con ?vivo=1.
 // - Las capturas quedan en public/capturas/.
@@ -46,7 +46,7 @@ const STREAM = 'fecha=2026-12-07&hora=15:30&vivo=1';
 await mkdir(SALIDA, { recursive: true });
 const navegador = await chromium.launch({ channel: 'msedge' });
 const contexto = await navegador.newContext({
-  viewport: { width: 360, height: 800 },
+  viewport: { width: 360, height: 672 },
   deviceScaleFactor: 3,
   isMobile: true,
   hasTouch: true,

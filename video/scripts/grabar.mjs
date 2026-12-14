@@ -3,12 +3,12 @@
 //
 // - Sirve ../app con un servidor estático local (no modifica nada de app/). Única diferencia:
 //   data/config.json se responde con modoDemo false (animaciones como en producción).
-// - Celular de 360 × 800 px con escala 3, con movimiento (sin prefers-reduced-motion), para que
+// - Celular de 360 × 672 px con escala 3 (con las barras de estado y del navegador del video, da la proporción 0,467 de la pantalla de los mockups), con movimiento (sin prefers-reduced-motion), para que
 //   se vean las animaciones de la app: barras, acordeón, lettering, cupo y transiciones.
 // - Al tocar la barra de navegación se pierden los parámetros de la URL, así que la hora se fija
 //   con el reloj de Playwright: miércoles 9 de diciembre de 2026, 12:30 (Stream: lunes 7, 15:30).
 //   La app calcula igual que con ?fecha= y ?hora=.
-// - Graba cuadros a resolución completa (1080 × 2400) con el screencast del navegador y los une
+// - Graba cuadros a resolución completa (1080 × 2016) con el screencast del navegador y los une
 //   en public/recorridos/<nombre>.mp4 a 30 cuadros por segundo con el ffmpeg de Remotion.
 // - Guarda en src/datos/marcas.json, para cada recorrido, cuándo pasa cada cosa y dónde está
 //   cada elemento (en px de la app), para que los señalamientos y los zooms apunten bien.
@@ -55,9 +55,9 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 // ---------- Grabación ----------
 
 async function grabar(nombre, hora, pasos) {
-  const navegador = await chromium.launch({ channel: 'msedge', headless: false, args: ['--window-position=-3000,0'] });
+  const navegador = await chromium.launch({ channel: 'msedge', headless: false, args: ['--window-position=-3000,0', '--force-device-scale-factor=3'] });
   const contexto = await navegador.newContext({
-    viewport: { width: 360, height: 800 },
+    viewport: { width: 360, height: 672 },
     deviceScaleFactor: 3,
     isMobile: true,
     hasTouch: true,
@@ -96,7 +96,7 @@ async function grabar(nombre, hora, pasos) {
 
   const herramientas = { pagina, espera, marcar, BASE };
   await pasos.antes?.(herramientas);
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1080, maxHeight: 2400, everyNthFrame: 1 });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1080, maxHeight: 2016, everyNthFrame: 1 });
   while (inicio === null) await espera(20);
   relojInicio = Date.now() / 1000;
   await pasos.grabar(herramientas);

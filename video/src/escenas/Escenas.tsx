@@ -79,6 +79,7 @@ export const Inicio: React.FC = () => {
       desde={desde}
       duracion={frames(duracion)}
       lado="izq"
+      angulo="215-20-0"
       senales={[
         { texto: "Estado del campus según el horario", caja: caja(marcas.tarjeta), desde: f(1.0), hasta: f(2.6), lado: "der" },
         { texto: "Accesos al colectivo y al buffet", caja: accesos, desde: f(4.75), hasta: 238, lado: "izq" },
@@ -103,6 +104,7 @@ export const Colectivos: React.FC = () => {
       desde={desde}
       duracion={frames(duracion)}
       lado="der"
+      angulo="200-15-15"
       senales={[
         { texto: "Próximo colectivo y cuánto falta", caja: caja(marcas.pildora), desde: f(1.8), hasta: f(3.6), lado: "der" },
         { texto: "Siguientes horarios del día", caja: caja(marcas.horarios), desde: f(3.8), hasta: 208, lado: "izq" },
@@ -116,9 +118,9 @@ export const Colectivos: React.FC = () => {
 export const Buffet: React.FC = () => {
   const vertical = useVertical();
   const { marcas, duracion } = MARCAS.buffet;
-  // El recorrido arranca medio segundo adentro (justo antes del toque en la pestaña) para que el
-  // ticket llegue a verse antes de la transición.
-  const desde = -15;
+  // El recorrido arranca 0,7 s adentro (mientras entra la escena, ya tocada la pestaña) para que
+  // el ticket llegue a verse antes de la transición.
+  const desde = -22;
   const f = reloj(desde);
   // Botón "Pedir por WhatsApp" de la barra del pedido (lado derecho de la barra).
   const pedir = { x: 213, y: marcas.barra.y + 8, w: 123, h: marcas.barra.h - 16 };
@@ -132,12 +134,13 @@ export const Buffet: React.FC = () => {
       desde={desde}
       duracion={frames(duracion)}
       lado="izq"
+      angulo="215-20-0"
       senales={[
         { texto: "Carta con precios", caja: caja(marcas.menu), desde: f(3.9), hasta: f(5.2), lado: "izq" },
-        { texto: "Pedido armado", caja: caja(marcas.barra), desde: f(5.6), hasta: f(7.2), lado: "izq" },
-        { texto: "Se envía por WhatsApp", caja: pedir, desde: f(7.35), hasta: 291, lado: "der", alto: 0.5 },
+        { texto: "Pedido armado", caja: caja(marcas.barra), desde: f(5.6), hasta: f(7.4), lado: "izq" },
+        { texto: "Se envía por WhatsApp", caja: pedir, desde: f(7.6), hasta: 291, lado: "der", alto: 0.5 },
       ]}
-      acercamientos={[{ caja: caja(marcas.nav), desde: f(0.6), hasta: f(2.3), escala: 1.6 }]}
+      acercamientos={[{ caja: caja(marcas.nav), desde: f(1.0), hasta: f(2.6), escala: 1.6 }]}
     />
   );
 };
@@ -146,7 +149,7 @@ export const Buffet: React.FC = () => {
 
 export const Eventos: React.FC = () => {
   const { marcas, duracion } = MARCAS.eventos;
-  const desde = 6;
+  const desde = 0;
   const f = reloj(desde);
   return (
     <Demo
@@ -157,13 +160,14 @@ export const Eventos: React.FC = () => {
       desde={desde}
       duracion={frames(duracion)}
       lado="der"
+      angulo="200-15-15"
       senales={[
-        { texto: "Filtro por día", caja: caja(marcas.dias), desde: f(1.35), hasta: f(2.6), lado: "der" },
-        { texto: "Cupo: 14 de 20", caja: caja(marcas.cupo), desde: f(5.85), hasta: f(6.7), lado: "izq" },
-        { texto: "Inscripción con nombre y teléfono", caja: caja(marcas.formulario), desde: f(7.5), hasta: f(10.3), lado: "der", alto: 0.3 },
-        { texto: "Confirmación", caja: caja(marcas.confirmacion), desde: f(10.75), hasta: 381, lado: "izq" },
+        { texto: "Filtro por día", caja: caja(marcas.dias), desde: f(1.4), hasta: f(2.65), lado: "der" },
+        { texto: "Cupo: 14 de 20", caja: caja(marcas.cupo), desde: f(6.2), hasta: f(6.95), lado: "izq" },
+        { texto: "Inscripción con nombre y teléfono", caja: caja(marcas.formulario), desde: f(8.1), hasta: f(10.8), lado: "der", alto: 0.3 },
+        { texto: "Confirmación", caja: caja(marcas.confirmacion), desde: f(11.2), hasta: 381, lado: "izq" },
       ]}
-      acercamientos={[{ caja: caja(marcas.cupo), desde: f(4.35), hasta: f(5.85), escala: 1.8 }]}
+      acercamientos={[{ caja: caja(marcas.cupo), desde: f(4.75), hasta: f(6.2), escala: 1.8 }]}
     />
   );
 };
@@ -187,6 +191,7 @@ export const Stream: React.FC = () => {
       desde={desde}
       duracion={frames(duracion)}
       lado="izq"
+      angulo="215-20-0"
       hora="15:30"
       senales={[
         { texto: "Transmisión en vivo", caja: caja(marcas.vivo), desde: f(2.3), hasta: f(4.4), lado: "der", alto: 0.3 },
@@ -199,17 +204,18 @@ export const Stream: React.FC = () => {
 
 // ---------- 7. Las cinco secciones ----------
 
+// Los cinco ángulos de los mockups, uno por sección (acá no hay señales ni acercamientos).
 const SECCIONES = [
-  { archivo: "inicio", nombre: "Inicio" },
-  { archivo: "colectivos", nombre: "Colectivos" },
-  { archivo: "buffet", nombre: "Buffet" },
-  { archivo: "eventos", nombre: "Eventos" },
-  { archivo: "stream", nombre: "Stream" },
+  { archivo: "inicio", nombre: "Inicio", angulo: "135-0-m25" },
+  { archivo: "colectivos", nombre: "Colectivos", angulo: "200-15-15" },
+  { archivo: "buffet", nombre: "Buffet", angulo: "185-40-35" },
+  { archivo: "eventos", nombre: "Eventos", angulo: "215-20-0" },
+  { archivo: "stream", nombre: "Stream", angulo: "140-0-0" },
 ] as const;
 
 export const Secciones: React.FC = () => {
   const vertical = useVertical();
-  const ancho = vertical ? 255 : 230;
+  const alto = vertical ? 420 : 500;
   return (
     <AbsoluteFill>
       <Fondo tema="campus" />
@@ -220,15 +226,14 @@ export const Secciones: React.FC = () => {
           paso={4}
           style={{ fontFamily: FUENTE_MARCA, fontWeight: 700, fontSize: vertical ? 58 : 72, color: COLOR.azul900, textAlign: "center", maxWidth: vertical ? 960 : 1700 }}
         />
-        <div style={{ display: "flex", flexWrap: vertical ? "wrap" : "nowrap", justifyContent: "center", gap: vertical ? 30 : 40, rowGap: vertical ? 40 : undefined, maxWidth: vertical ? 920 : undefined }}>
-          {SECCIONES.map(({ archivo }, i) => (
+        <div style={{ display: "flex", flexWrap: vertical ? "wrap" : "nowrap", justifyContent: "center", alignItems: "center", gap: vertical ? 24 : 20, rowGap: vertical ? 50 : undefined, maxWidth: vertical ? 1040 : undefined }}>
+          {SECCIONES.map(({ archivo, angulo }, i) => (
             <Celular
               key={archivo}
               pantalla={{ tipo: "captura", archivo }}
-              ancho={ancho}
+              angulo={angulo}
+              alto={alto}
               hora={archivo === "stream" ? "15:30" : "12:30"}
-              giroY={(i - 2) * -6}
-              giroX={2}
               entradaDesde={8 + i * 5}
               flotar={false}
             />

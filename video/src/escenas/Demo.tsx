@@ -5,11 +5,12 @@
 // Vertical: el texto arriba y el celular abajo, con las señales a los dos costados.
 
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { Celular, type Acercamiento } from "../componentes/Celular";
+import { Celular, medidas, type Acercamiento } from "../componentes/Celular";
 import { Fondo, type Tema } from "../componentes/Fondo";
 import { Palabras } from "../componentes/Palabras";
 import type { SenalDatos } from "../componentes/Senal";
 import { COLOR, FUENTE_MARCA, FUENTE_TEXTO } from "../constantes";
+import type { Angulo } from "../datos/mockups";
 
 const COLORES: Record<Tema, string> = {
   campus: COLOR.azul900,
@@ -27,12 +28,13 @@ type Props = {
   readonly desde: number; // frame de la escena en que arranca el recorrido
   readonly duracion: number; // frames del recorrido
   readonly lado: "izq" | "der"; // dónde va el celular en horizontal
+  readonly angulo: Angulo; // con señales o acercamientos: 215-20-0 o 200-15-15, los más legibles
   readonly hora?: string;
   readonly senales: readonly SenalDatos[];
   readonly acercamientos?: readonly Acercamiento[];
 };
 
-export const Demo: React.FC<Props> = ({ tema, titulo, lettering, bajada, archivo, desde, duracion, lado, hora, senales, acercamientos }) => {
+export const Demo: React.FC<Props> = ({ tema, titulo, lettering, bajada, archivo, desde, duracion, lado, angulo, hora, senales, acercamientos }) => {
   const { width, height } = useVideoConfig();
   const vertical = height > width;
   const color = COLORES[tema];
@@ -60,14 +62,21 @@ export const Demo: React.FC<Props> = ({ tema, titulo, lettering, bajada, archivo
     </div>
   );
 
+  // Dónde queda el celular en el cuadro, para que las etiquetas no se salgan (margen de 30 px).
+  const alto = vertical ? 1250 : 940;
+  const { ancho } = medidas(angulo, alto);
+  const izquierda = vertical ? (width - ancho) / 2 : lado === "izq" ? 440 : width - 440 - ancho;
+  const limites = { min: 30 - izquierda, max: width - 30 - izquierda };
+
   // En horizontal todas las señales van del lado de afuera.
   const ladoSenales = lado;
   const celular = (
     <Celular
       pantalla={{ tipo: "video", archivo, desde, duracion }}
-      ancho={vertical ? 430 : 370}
+      angulo={angulo}
+      alto={alto}
+      limites={limites}
       hora={hora}
-      giroY={vertical ? (lado === "izq" ? 7 : -7) : lado === "izq" ? 12 : -12}
       senales={vertical ? senales : senales.map((s) => ({ ...s, lado: ladoSenales }))}
       // En vertical el celular está debajo del texto: el acercamiento es menor para no taparlo.
       acercamientos={vertical ? acercamientos?.map((a) => ({ ...a, escala: 1 + (a.escala - 1) * 0.45 })) : acercamientos}
@@ -88,8 +97,8 @@ export const Demo: React.FC<Props> = ({ tema, titulo, lettering, bajada, archivo
             flexDirection: lado === "izq" ? "row" : "row-reverse",
             alignItems: "center",
             justifyContent: "flex-start",
-            gap: 150,
-            padding: lado === "izq" ? "0 0 0 480px" : "0 480px 0 0",
+            gap: 110,
+            padding: lado === "izq" ? "0 0 0 440px" : "0 440px 0 0",
           }}
         >
           {celular}
