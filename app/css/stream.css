@@ -29,12 +29,15 @@ html:has(.pagina-stream) {
 .encabezado-stream__imagen {
   display: flex;
   justify-content: center;
-  height: 66px;
   overflow: hidden;
 }
 
+/* Sobresale 12 px por lado (como mínimo, los 369 px originales): el overflow del contenedor corta
+   las puntas de la línea en el borde de la pantalla en cualquier ancho. El alto acompaña. */
 .encabezado-stream__imagen svg {
   flex-shrink: 0;
+  width: max(369px, calc(100% + 24px));
+  height: auto;
   max-width: none;
   color: var(--seccion-stream-oscuro); /* lettering decorativo, sin texto real: el nombre lo da el h1 */
   --lettering-grosor: 5.1; /* grosor promedio de las letras: 5,14 */
