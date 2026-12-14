@@ -8,6 +8,10 @@
 //
 // window.finTransicionEntrada: promesa que se cumple cuando termina la transición de entrada
 // (o enseguida si no hay). La usa js/lettering.js.
+//
+// Tocar en la barra la pestaña de la página en la que ya estás no hace nada: no recarga, no hay
+// transición ni vuelve a empezar el lettering. Se compara solo el nombre del archivo (sin la
+// query de prueba, como ?hora=); una ruta que termina en "/" cuenta como index.html.
 
 (() => {
   const ORDEN = ['index.html', 'colectivos.html', 'buffet.html', 'eventos.html', 'stream.html'];
@@ -15,11 +19,22 @@
   // entran por la derecha; al volver, por la izquierda.
   const DETALLES = { 'evento.html': 3.5, 'noticia.html': 3.5, 'inscripcion.html': 3.75 };
 
+  const archivoDe = (url) => new URL(url, location.href).pathname.split('/').pop() || 'index.html';
+
   const posicion = (url) => {
     if (!url) return -1;
-    const archivo = new URL(url).pathname.split('/').pop() || 'index.html';
+    const archivo = archivoDe(url);
     return DETALLES[archivo] ?? ORDEN.indexOf(archivo);
   };
+
+  // Pestaña de la página actual: no se navega. Otro archivo (por ejemplo, Eventos desde
+  // evento.html, aunque tenga aria-current) navega como siempre.
+  document.addEventListener('click', (evento) => {
+    if (evento.defaultPrevented || evento.button !== 0) return;
+    if (evento.ctrlKey || evento.shiftKey || evento.altKey || evento.metaKey) return;
+    const enlace = evento.target.closest?.('a.nav__pestana[href]');
+    if (enlace && archivoDe(enlace.href) === archivoDe(location.href)) evento.preventDefault();
+  });
 
   // La página vieja: su contenido pasa a llamarse "salida" (ver css/transiciones.css).
   addEventListener('pageswap', (evento) => {
