@@ -20,3 +20,7 @@ desktop.ini
 
 # Originales de las fotos (sin optimizar): no se publican ni se suben
 originales/
+
+# Proyecto del video promocional (Remotion): dependencias y videos renderizados
+video/node_modules/
+video/out/
